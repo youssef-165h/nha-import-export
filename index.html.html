@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N.H.A. For Import & Export | للاستيراد والتصدير ولعب الأطفال</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            amz: {
+              dark: '#131921',
+              nav: '#232F3E',
+              orange: '#FF9900',
+              orangeHover: '#F3A847',
+              yellow: '#FFD814',
+              yellowHover: '#F7CA00',
+              bg: '#EAEDED',
+              teal: '#007185'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #EAEDED;
+      font-family: 'Cairo', sans-serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+    .drawer-enter {
+      animation: slideInLeft 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-gray-900 antialiased selection:bg-amz-orange selection:text-amz-dark">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ================= HEADER (Amazon Style) ================= -->
+  <header id="top" class="sticky top-0 z-40 shadow-md">
+    <!-- Top Main Bar -->
+    <div class="bg-amz-dark text-white px-3 sm:px-6 py-2.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- Logo & Brand -->
+        <a href="#top" class="flex items-center gap-2.5 p-1.5 rounded border border-transparent hover:border-white transition shrink-0">
+          <div class="bg-amz-orange text-amz-dark font-black text-xl sm:text-2xl px-2.5 py-1 rounded-lg tracking-wider shadow-inner">
+            N.H.A.
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="font-extrabold text-sm sm:text-base tracking-wide text-white" dir="ltr">For Import & Export</span>
+            <span class="text-[11px] sm:text-xs text-amz-orange font-semibold">للاستيراد والتصدير ولعب الأطفال</span>
+          </div>
+        </a>
+
+        <!-- Warehouse / Delivery Badge (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2 text-xs p-1.5 rounded border border-transparent hover:border-white cursor-pointer" onclick="scrollToSection('china-import')">
+          <svg class="w-5 h-5 text-amz-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <div class="text-gray-300">استيراد مباشر من الصين</div>
+            <div class="font-bold text-white">تسليم فوري من مخازننا + مناديب</div>
+          </div>
+        </div>
+
+        <!-- Search Bar (Desktop & Tablet) -->
+        <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-2xl">
+          <div class="flex rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-amz-orange bg-white">
+            <select id="search-category" onchange="filterProducts()" class="bg-gray-100 text-gray-700 text-xs sm:text-sm px-2.5 sm:px-3 py-2.5 border-l border-gray-300 focus:outline-none cursor-pointer max-w-[125px] sm:max-w-[165px]">
+              <option value="all">جميع الأقسام</option>
+              <option value="rc">سيارات وريموت كنترول</option>
+              <option value="dolls">عرائس وبنات</option>
+              <option value="edu">ألعاب تعليمية وذكاء</option>
+              <option value="large">ألعاب كبيرة ومراجيح</option>
+              <option value="action">أكشن ومجسمات</option>
+            </select>
+            <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="ابحث عن لعبة، كود الصنف (مثل NHA-101)..." class="w-full px-3 py-2 text-sm text-gray-900 focus:outline-none">
+            <button onclick="filterProducts()" class="bg-amz-orange hover:bg-amz-orangeHover text-amz-dark px-4 flex items-center justify-center transition" aria-label="بحث">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Actions: Mode Toggle & Cart -->
+        <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-3">
+          <!-- Pricing Mode Switcher Pill -->
+          <div class="bg-amz-nav p-1 rounded-lg border border-gray-600 flex items-center text-xs">
+            <button id="btn-mode-retail" onclick="setPricingMode('retail')" class="px-2.5 py-1.5 rounded-md font-bold transition bg-amz-orange text-amz-dark shadow">
+              قطاعي (أفراد)
+            </button>
+            <button id="btn-mode-wholesale" onclick="setPricingMode('wholesale')" class="px-2.5 py-1.5 rounded-md font-bold transition text-gray-200 hover:text-white">
+              جملة (تجار)
+            </button>
+          </div>
+
+          <!-- Cart Button -->
+          <button onclick="toggleCart(true)" class="relative flex items-center gap-1.5 p-2 rounded border border-transparent hover:border-white transition">
+            <div class="relative">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-amz-orange text-amz-dark font-black text-xs w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+            </div>
+            <span class="hidden sm:inline font-bold text-sm">السلة</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Bar -->
+    <nav class="bg-amz-nav text-white text-xs sm:text-sm px-3 sm:px-6 py-1.5 overflow-x-auto no-scrollbar">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 sm:gap-5 whitespace-nowrap">
+        <button onclick="selectCategoryTab('all')" class="cat-tab active px-2.5 py-1 rounded hover:bg-gray-700 font-bold text-amz-orange transition">كل المنتجات</button>
+        <button onclick="selectCategoryTab('rc')" class="cat-tab px-2.5 py-1 rounded hover:bg-gray-700 transition">سيارات وريموت</button>
+        <button onclick="selectCategoryTab('dolls')" class="cat-tab px-2.5 py-1 rounded hover:bg-gray-700 transition">عرائس ومطابخ</button>
+        <button onclick="selectCategoryTab('edu')" class="cat-tab px-2.5 py-1 rounded hover:bg-gray-700 transition">ألعاب ذكاء وتعليم</button>
+        <button onclick="selectCategoryTab('large')" class="cat-tab px-2.5 py-1 rounded hover:bg-gray-700 transition">سكوتر وألعاب كبيرة</button>
+        <button onclick="selectCategoryTab('action')" class="cat-tab px-2.5 py-1 rounded hover:bg-gray-700 transition">أكشن ومجسمات</button>
+        <span class="text-gray-500">|</span>
+        <a href="#china-import" class="bg-amz-orange/20 text-amz-orange border border-amz-orange/50 px-3 py-1 rounded-full font-bold hover:bg-amz-orange hover:text-amz-dark transition flex items-center gap-1.5">
+          <span>🚢 استورد أي منتج من الصين</span>
+        </a>
+        <button onclick="openAdminModal()" class="mr-auto text-gray-300 hover:text-white underline text-xs">
+          + إضافة منتج للمخزن
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= WHOLESALE / RETAIL BANNER STRIP ================= -->
+  <div id="mode-indicator-bar" class="bg-gradient-to-l from-amber-100 via-orange-50 to-amber-100 border-b border-amber-200 px-4 py-2 text-center text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span id="mode-status-text" class="font-bold text-gray-800">
+        أنت تتصفح الآن بـ <span class="text-amz-teal underline">أسعار القطاعي للأفراد</span> — هل لديك محل أو مكتبة؟
+      </span>
+      <button id="mode-quick-switch" onclick="setPricingMode('wholesale')" class="bg-amz-dark text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-gray-800 transition">
+        اضغط هنا لعرض أسعار الجملة والكراتين
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative bg-gradient-to-b from-amz-nav via-[#1f344d] to-amz-bg text-white pt-8 pb-20 sm:pb-28 px-4 sm:px-6 overflow-hidden">
+    <!-- Decorative Background Pattern -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#FF9900 1px, transparent 1px); background-size: 24px 24px;"></div>
+    
+    <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm text-amz-orange font-bold">
+          <span>🏭 من المصنع في الصين إلى مخازننا مباشرة</span>
+        </div>
+        
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight">
+          أكبر تشكيلة <span class="text-amz-orange">لعب أطفال</span> جملة وقطاعي، وخدمات <span class="underline decoration-amz-orange">الاستيراد من الصين</span> لأي مجال
+        </h1>
+        
+        <p class="text-gray-200 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          في شركة <strong class="text-white">N.H.A. For Import & Export</strong> نوفر لك بضاعة حاضرة في مخازننا بأقوى الأسعار مع تغطية مناديب المبيعات، كما نستورد لحسابك أي بضائع أو منتجات من الصين بأعلى جودة وأقل تكلفة.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#catalog" class="bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+            🛒 تصفح كتالوج الألعاب المتوفرة
+          </a>
+          <a href="#china-import" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm sm:text-base">
+            🚢 اطلب استيراد منتج من الصين
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature Cards on Hero Right -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+          <div class="text-2xl sm:text-3xl mb-2">📦</div>
+          <h3 class="font-bold text-sm sm:text-base text-amz-orange">مخازن عامرة</h3>
+          <p class="text-xs text-gray-200 mt-1">آلاف القطع والكراتين جاهزة للتسليم الفوري دون انتظار.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+          <div class="text-2xl sm:text-3xl mb-2">🚚</div>
+          <h3 class="font-bold text-sm sm:text-base text-amz-orange">مناديب مبيعات</h3>
+          <p class="text-xs text-gray-200 mt-1">تغطية شاملة للمحلات والمكتبات وتوصيل سريع للقطاعي.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+          <div class="text-2xl sm:text-3xl mb-2">🏷️</div>
+          <h3 class="font-bold text-sm sm:text-base text-amz-orange">جملة وقطاعي</h3>
+          <p class="text-xs text-gray-200 mt-1">أسعار خاصة للتجار والموزعين وأسعار تنافسية للأفراد.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+          <div class="text-2xl sm:text-3xl mb-2">🇨🇳</div>
+          <h3 class="font-bold text-sm sm:text-base text-amz-orange">استيراد للغير</h3>
+          <p class="text-xs text-gray-200 mt-1">نستورد لك أي منتج من الصين حسب المواصفات والكمية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CATALOG SECTION ================= -->
+  <main id="catalog" class="max-w-7xl mx-auto px-3 sm:px-6 -mt-12 sm:-mt-16 relative z-20 pb-16">
+    
+    <!-- Quick Category Visual Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+      <div onclick="selectCategoryTab('rc')" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-gray-200 group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-extrabold text-sm sm:text-base text-gray-800 group-hover:text-amz-teal">سيارات وريموت</span>
+          <span class="text-2xl">🏎️</span>
+        </div>
+        <p class="text-xs text-gray-500">سيارات شحن، دريفت، ومعدات ثقيلة</p>
+        <span class="inline-block mt-2 text-xs font-bold text-amz-teal">تصفح القسم ←</span>
+      </div>
+
+      <div onclick="selectCategoryTab('dolls')" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-gray-200 group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-extrabold text-sm sm:text-base text-gray-800 group-hover:text-amz-teal">عرائس ومطابخ</span>
+          <span class="text-2xl">👸</span>
+        </div>
+        <p class="text-xs text-gray-500">عرائس، بيوت دمى، وأطقم مطبخ</p>
+        <span class="inline-block mt-2 text-xs font-bold text-amz-teal">تصفح القسم ←</span>
+      </div>
+
+      <div onclick="selectCategoryTab('edu')" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-gray-200 group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-extrabold text-sm sm:text-base text-gray-800 group-hover:text-amz-teal">ألعاب تعليمية</span>
+          <span class="text-2xl">🧩</span>
+        </div>
+        <p class="text-xs text-gray-500">مكعبات، تابلت تعليمي، وتنمية مهارات</p>
+        <span class="inline-block mt-2 text-xs font-bold text-amz-teal">تصفح القسم ←</span>
+      </div>
+
+      <div onclick="selectCategoryTab('large')" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition cursor-pointer border border-gray-200 group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-extrabold text-sm sm:text-base text-gray-800 group-hover:text-amz-teal">ألعاب كبيرة</span>
+          <span class="text-2xl">🛴</span>
+        </div>
+        <p class="text-xs text-gray-500">سكوتر، مشايات، ومراجيح أطفال</p>
+        <span class="inline-block mt-2 text-xs font-bold text-amz-teal">تصفح القسم ←</span>
+      </div>
+    </div>
+
+    <!-- Filter & Results Header -->
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
+          <span>كتالوج المنتجات المتوفرة بالمخازن</span>
+          <span id="products-count-badge" class="bg-gray-100 text-gray-700 text-xs px-2.5 py-1 rounded-full font-bold">8 منتجات</span>
+        </h2>
+        <p class="text-xs text-gray-500 mt-0.5">اضغط على أي منتج لعرض تفاصيل الكرتونة والمواصفات، أو أضفه للسلة مباشرة.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="sort-select" class="text-xs font-bold text-gray-600">ترتيب حسب:</label>
+        <select id="sort-select" onchange="filterProducts()" class="bg-gray-50 border border-gray-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:border-amz-orange">
+          <option value="featured">الأكثر طلباً</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center shadow-sm border border-gray-200 my-6">
+      <div class="text-5xl mb-3">🔍</div>
+      <h3 class="text-lg font-bold text-gray-800">لم نجد لعبة مطابقة لبحثك</h3>
+      <p class="text-sm text-gray-500 mt-1 mb-4">جرب البحث بكلمة أخرى أو اطلب استيرادها خصيصاً من الصين!</p>
+      <div class="flex justify-center gap-3">
+        <button onclick="resetFilters()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-4 py-2 rounded-lg text-sm transition">عرض كل المنتجات</button>
+        <a href="#china-import" class="bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-bold px-4 py-2 rounded-lg text-sm transition">طلب استيراد خاص</a>
+      </div>
+    </div>
+
+    <!-- ================= CUSTOM IMPORT FROM CHINA SECTION ================= -->
+    <section id="china-import" class="mt-14 bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Left Info Panel -->
+        <div class="lg:col-span-5 bg-amz-dark text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="relative z-10">
+            <span class="inline-block bg-amz-orange text-amz-dark font-extrabold text-xs px-3 py-1 rounded-full mb-4">
+              خدمة الاستيراد لحساب الغير (B2B & أفراد)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-3">
+              نستورد لك <span class="text-amz-orange">أي منتج من الصين</span> مش شرط لعب أطفال!
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              عندك مشروع، محل، أو مصنع ومحتاج تستورد بضاعة معينة من الصين؟ فريق <strong class="text-white">N.H.A. For Import & Export</strong> يتولى البحث عن أفضل المصانع، فحص الجودة، الشحن، والتخليص حتى باب مخزنك.
+            </p>
+
+            <ul class="space-y-3 text-xs sm:text-sm">
+              <li class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-amz-orange/20 text-amz-orange flex items-center justify-center font-bold">✓</span>
+                <span>أدوات منزلية، إلكترونيات، مستلزمات ديكور، وقطع غيار</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-amz-orange/20 text-amz-orange flex items-center justify-center font-bold">✓</span>
+                <span>إمكانية تصنيع منتجات بعلامتك التجارية الخاصة (OEM)</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-amz-orange/20 text-amz-orange flex items-center justify-center font-bold">✓</span>
+                <span>شحن جزئي (LCL) أو حاويات كاملة (FCL) بأفضل الأسعار</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-gray-700 text-xs text-gray-400 relative z-10">
+            * ابعت تفاصيل المنتج المطلوب وسيقوم فريق الاستيراد بالتواصل معك بعرض سعر شامل.
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 p-6 sm:p-8 bg-white">
+          <h3 class="text-xl font-extrabold text-gray-900 mb-1">نموذج طلب استيراد من الصين</h3>
+          <p class="text-xs text-gray-500 mb-6">املأ البيانات التالية وسيتم تجهيز رسالتك لإرسالها مباشرة عبر واتساب الشركة.</p>
+
+          <form id="import-request-form" onsubmit="submitImportRequest(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">اسم المنتج المطلوب استيراده *</label>
+                <input type="text" id="imp-product" required placeholder="مثال: إكسسوارات موبايل، أدوات مطبخ، ماكينات..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amz-orange focus:ring-1 focus:ring-amz-orange">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">مجال المنتج *</label>
+                <select id="imp-category" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-amz-orange">
+                  <option value="لعب أطفال وهدايا">لعب أطفال وهدايا</option>
+                  <option value="إلكترونيات وإكسسوارات">إلكترونيات وإكسسوارات</option>
+                  <option value="أدوات منزلية ومطبخ">أدوات منزلية ومطبخ</option>
+                  <option value="ملابس وأحذية وشنط">ملابس وأحذية وشنط</option>
+                  <option value="معدات وقطع غيار">معدات وقطع غيار</option>
+                  <option value="أخرى (منتج مخصص)">أخرى (منتج مخصص)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">الكمية التقديرية المطلوبة *</label>
+                <input type="text" id="imp-qty" required placeholder="مثال: 500 قطعة / 10 كراتين / حاوية 20 قدم" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amz-orange">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">رقم الواتساب للتواصل *</label>
+                <input type="tel" id="imp-phone" required placeholder="01xxxxxxxxx" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amz-orange" dir="ltr">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">اسمك أو اسم الشركة *</label>
+                <input type="text" id="imp-name" required placeholder="الاسم الكريم" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amz-orange">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">المحافظة</label>
+                <input type="text" id="imp-city" placeholder="القاهرة، الجيزة، الإسكندرية..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amz-orange">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">مواصفات إضافية أو رابط صورة للمنتج (اختياري)</label>
+              <textarea id="imp-notes" rows="2" placeholder="اكتب أي تفاصيل عن الخامة، المقاسات، أو السعر المستهدف..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-amz-orange"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="flex-1 sm:flex-none bg-green-600 hover:bg-green-700 text-white font-extrabold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                <span>📲 إرسال طلب الاستيراد عبر واتساب</span>
+              </button>
+              <button type="button" onclick="copyImportRequest()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-4 py-3 rounded-xl text-sm transition">
+                نسخ نص الطلب
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER (Amazon Style) ================= -->
+  <footer class="bg-amz-nav text-white mt-12">
+    <!-- Back to Top -->
+    <a href="#top" class="block bg-[#37475A] hover:bg-[#485769] text-center py-3 text-xs sm:text-sm font-bold transition">
+      العودة إلى أعلى الصفحة ↑
+    </a>
+
+    <!-- Main Footer Columns -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div>
+        <h4 class="font-extrabold text-base text-amz-orange mb-3">عن N.H.A. For Import & Export</h4>
+        <p class="text-gray-300 text-xs leading-relaxed">
+          شركة رائدة في استيراد وتوزيع لعب الأطفال من الصين بالجملة والقطاعي، مع مخازن مجهزة ومناديب مبيعات، بالإضافة لتقديم خدمات الاستيراد المتكاملة لحساب الغير في كافة المجالات.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-base text-white mb-3">أقسام المتجر</h4>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><button onclick="selectCategoryTab('rc')" class="hover:text-amz-orange">سيارات وريموت كنترول</button></li>
+          <li><button onclick="selectCategoryTab('dolls')" class="hover:text-amz-orange">عرائس ومطابخ بنات</button></li>
+          <li><button onclick="selectCategoryTab('edu')" class="hover:text-amz-orange">ألعاب تعليمية وتنمية ذكاء</button></li>
+          <li><button onclick="selectCategoryTab('large')" class="hover:text-amz-orange">سكوتر وألعاب كبيرة</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-base text-white mb-3">خدمات التجار والاستيراد</h4>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><button onclick="setPricingMode('wholesale'); scrollToSection('catalog')" class="hover:text-amz-orange">قائمة أسعار الجملة والكراتين</button></li>
+          <li><a href="#china-import" class="hover:text-amz-orange">طلب استيراد بضائع من الصين</a></li>
+          <li><button onclick="openAdminModal()" class="hover:text-amz-orange">لوحة إدارة المخزن (إضافة أصناف)</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-base text-white mb-3">إعدادات رقم واتساب المبيعات</h4>
+        <p class="text-xs text-gray-300 mb-2">الرقم الذي يستقبل طلبات السلة والاستيراد:</p>
+        <div class="flex gap-2">
+          <input type="text" id="footer-whatsapp-input" class="bg-amz-dark border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white w-full focus:outline-none focus:border-amz-orange" dir="ltr" placeholder="201000000000">
+          <button onclick="saveWhatsAppNumber()" class="bg-amz-orange text-amz-dark font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-amz-orangeHover shrink-0">حفظ</button>
+        </div>
+        <p class="text-[11px] text-gray-400 mt-1.5">اكتب الرقم بكود الدولة (مثال: 201012345678)</p>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="bg-amz-dark py-5 px-4 text-center border-t border-gray-700">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-gray-400">
+        <span class="font-black text-white text-sm" dir="ltr">N.H.A. For Import & Export</span>
+        <span class="hidden sm:inline">•</span>
+        <span>جميع الحقوق محفوظة © 2026 — للاستيراد والتصدير ولعب الأطفال</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SHOPPING CART DRAWER ================= -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-xs" onclick="toggleCart(false)">
+    <div class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl flex flex-col drawer-enter" onclick="event.stopPropagation()">
+      <!-- Drawer Header -->
+      <div class="bg-amz-dark text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
+            <span>🛒 سلة المشتريات</span>
+            <span id="drawer-mode-badge" class="text-[11px] bg-amz-orange text-amz-dark px-2 py-0.5 rounded-full font-black">قطاعي</span>
+          </h3>
+          <p class="text-xs text-gray-300">راجع طلبك وأرسله مباشرة لمبيعات الشركة</p>
+        </div>
+        <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-gray-700 text-gray-300 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Checkout Form & Total -->
+      <div id="cart-footer" class="border-t border-gray-200 bg-white p-4 space-y-3">
+        <div class="space-y-2">
+          <input type="text" id="cust-name" placeholder="الاسم بالكامل / اسم المحل *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-amz-orange">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="tel" id="cust-phone" placeholder="رقم الموبايل *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-amz-orange" dir="ltr">
+            <input type="text" id="cust-address" placeholder="المحافظة / العنوان *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-amz-orange">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+          <span class="text-sm font-bold text-gray-700">الإجمالي التقديري:</span>
+          <span id="cart-total-price" class="text-xl font-black text-amz-dark">0 ج.م</span>
+        </div>
+
+        <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+          <span>📲 إتمام الطلب عبر واتساب المبيعات</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRODUCT QUICK VIEW MODAL ================= -->
+  <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4" onclick="closeProductModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div id="product-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN ADD PRODUCT MODAL ================= -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4" onclick="closeAdminModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-200 mb-4">
+        <h3 class="font-extrabold text-lg text-gray-900">📦 إضافة لعبة جديدة لكتالوج المخزن</h3>
+        <button onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">✕</button>
+      </div>
+      
+      <form onsubmit="addNewProduct(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">كود الصنف *</label>
+            <input type="text" id="new-code" required placeholder="مثال: NHA-109" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">القسم *</label>
+            <select id="new-cat" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white">
+              <option value="rc">سيارات وريموت كنترول</option>
+              <option value="dolls">عرائس وبنات</option>
+              <option value="edu">ألعاب تعليمية وذكاء</option>
+              <option value="large">ألعاب كبيرة ومراجيح</option>
+              <option value="action">أكشن ومجسمات</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">اسم اللعبة *</label>
+          <input type="text" id="new-name" required placeholder="مثال: سيارة سباق دريفت شحن 4×4" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">سعر القطاعي (ج.م) *</label>
+            <input type="number" id="new-retail" required min="1" placeholder="450" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">سعر القطعة جملة (ج.م) *</label>
+            <input type="number" id="new-wholesale" required min="1" placeholder="320" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">تعبئة الكرتونة (عدد القطع)</label>
+            <input type="number" id="new-moq" value="12" min="1" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">رمز تعبيري أو رابط صورة</label>
+            <input type="text" id="new-img" placeholder="🏎️ أو رابط صورة https://..." value="🎁" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">وصف مختصر ومواصفات</label>
+          <textarea id="new-desc" rows="2" placeholder="بطارية قابلة للشحن، إضاءة LED، خامة ممتازة..." class="w-full border border-gray-300 rounded-lg px-3 py-2"></textarea>
+        </div>
+
+        <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+          <button type="button" onclick="resetDemoProducts()" class="text-xs text-red-600 hover:underline">استعادة المنتجات الافتراضية</button>
+          <button type="submit" class="bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold px-5 py-2.5 rounded-xl transition">حفظ وإضافة للمتجر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Default Sample Toys Inventory for N.H.A. For Import & Export
+    const defaultProducts = [
+      {
+        id: 1,
+        code: 'NHA-101',
+        name: 'سيارة سباق دريفت 4×4 ريموت كنترول وشاحن',
+        category: 'rc',
+        categoryLabel: 'سيارات وريموت كنترول',
+        retailPrice: 480,
+        wholesalePrice: 340,
+        moq: 12,
+        rating: 4.9,
+        reviews: 42,
+        icon: '🏎️',
+        colorBg: 'from-red-50 to-orange-100',
+        badge: 'الأكثر مبيعاً',
+        desc: 'سيارة دفع رباعي عالية السرعة ببطارية ليثيوم قابلة للشحن، كاوتش مطاطي للدريفت، وإضاءة أمامية قوية.'
+      },
+      {
+        id: 2,
+        code: 'NHA-102',
+        name: 'طقم مطبخ الشيف الكبير بالصوت والإضاءة وبخار الماء',
+        category: 'dolls',
+        categoryLabel: 'عرائس وبنات',
+        retailPrice: 750,
+        wholesalePrice: 540,
+        moq: 6,
+        rating: 4.8,
+        reviews: 31,
+        icon: '🍳',
+        colorBg: 'from-pink-50 to-rose-100',
+        badge: 'مستورد جديد',
+        desc: 'مطبخ متكامل 42 قطعة مع حنفية مياه حقيقية، مؤثرات صوتية للطهي، وبخار آمن للأطفال.'
+      },
+      {
+        id: 3,
+        code: 'NHA-103',
+        name: 'حقيبة مكعبات البناء الذكية 250 قطعة ألوان زاهية',
+        category: 'edu',
+        categoryLabel: 'ألعاب تعليمية وذكاء',
+        retailPrice: 290,
+        wholesalePrice: 195,
+        moq: 24,
+        rating: 4.7,
+        reviews: 58,
+        icon: '🧩',
+        colorBg: 'from-blue-50 to-indigo-100',
+        badge: 'طلب مرتفع للمكتبات',
+        desc: 'مكعبات بلاستيك آمن ABS لتنمية الذكاء والمهارات الحركية للأطفال من سن 3 سنوات، داخل حقيبة بسوستة.'
+      },
+      {
+        id: 4,
+        code: 'NHA-104',
+        name: 'سكوتر أطفال 3 عجلات مضيئة ومقعد قابل للطي',
+        category: 'large',
+        categoryLabel: 'ألعاب كبيرة ومراجيح',
+        retailPrice: 890,
+        wholesalePrice: 650,
+        moq: 6,
+        rating: 4.9,
+        reviews: 27,
+        icon: '🛴',
+        colorBg: 'from-emerald-50 to-teal-100',
+        badge: 'خامة ممتازة',
+        desc: 'هيكل معدني متين يتحمل حتى 50 كجم، عجلات سيليكون مضيئة أثناء الحركة بدون بطاريات، وارتفاع قابل للتعديل.'
+      },
+      {
+        id: 5,
+        code: 'NHA-105',
+        name: 'حفار ونش إنشائي ضخم بالريموت كنترول والمعدن',
+        category: 'rc',
+        categoryLabel: 'سيارات وريموت كنترول',
+        retailPrice: 620,
+        wholesalePrice: 445,
+        moq: 12,
+        rating: 4.8,
+        reviews: 19,
+        icon: '🚜',
+        colorBg: 'from-amber-50 to-yellow-100',
+        badge: '',
+        desc: 'حفار بوم معدني يدور 360 درجة بالريموت، مزود ببطارية شحن وأصوات محاكاة واقعية.'
+      },
+      {
+        id: 6,
+        code: 'NHA-106',
+        name: 'عروسة الأميرة المتكلمة مع فساتين وإكسسوارات',
+        category: 'dolls',
+        categoryLabel: 'عرائس وبنات',
+        retailPrice: 320,
+        wholesalePrice: 215,
+        moq: 18,
+        rating: 4.6,
+        reviews: 34,
+        icon: '👸',
+        colorBg: 'from-purple-50 to-fuchsia-100',
+        badge: '',
+        desc: 'عروسة بمفاصل مرنة وشعر ناعم للتصفيف مع 3 فساتين إضافية ومرآة ومشط في علبة هدايا فاخرة.'
+      },
+      {
+        id: 7,
+        code: 'NHA-107',
+        name: 'تابلت تعليمي ناطق عربي وإنجليزي لتعليم الحروف والأرقام',
+        category: 'edu',
+        categoryLabel: 'ألعاب تعليمية وذكاء',
+        retailPrice: 240,
+        wholesalePrice: 160,
+        moq: 30,
+        rating: 4.7,
+        reviews: 63,
+        icon: '📱',
+        colorBg: 'from-cyan-50 to-sky-100',
+        badge: 'عرض الجملة',
+        desc: 'شاشة تفاعلية لتعليم الأطفال النطق الصحيح للحروف، الأرقام، الحيوانات، والأناشيد التعليمية.'
+      },
+      {
+        id: 8,
+        code: 'NHA-108',
+        name: 'روبوت الفضاء الراقص المضيء بالليزر والموسيقى',
+        category: 'action',
+        categoryLabel: 'أكشن ومجسمات',
+        retailPrice: 350,
+        wholesalePrice: 240,
+        moq: 18,
+        rating: 4.8,
+        reviews: 22,
+        icon: '🤖',
+        colorBg: 'from-slate-100 to-zinc-200',
+        badge: 'جديد بالمخزن',
+        desc: 'روبوت ذكي يتحرك في جميع الاتجاهات مع أضواء LED ثلاثية الأبعاد وموسيقى مرحة للأطفال.'
+      }
+    ];
+
+    // State Variables
+    let products = JSON.parse(localStorage.getItem('nha_products')) || defaultProducts;
+    let cart = JSON.parse(localStorage.getItem('nha_cart')) || [];
+    let pricingMode = 'retail'; // 'retail' | 'wholesale'
+    let activeCategory = 'all';
+    let whatsappNumber = localStorage.getItem('nha_whatsapp') || '201000000000';
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-whatsapp-input').value = whatsappNumber;
+      renderProducts();
+      updateCartUI();
+    });
+
+    // Save WhatsApp Number
+    function saveWhatsAppNumber() {
+      const val = document.getElementById('footer-whatsapp-input').value.trim().replace(/\D/g, '');
+      if (!val || val.length < 10) {
+        showToast('يرجى إدخال رقم واتساب صحيح بكود الدولة', 'error');
+        return;
+      }
+      whatsappNumber = val;
+      localStorage.setItem('nha_whatsapp', whatsappNumber);
+      showToast('تم حفظ رقم واتساب المبيعات بنجاح ✓', 'success');
+    }
+
+    // Switch between Retail & Wholesale Modes
+    function setPricingMode(mode) {
+      pricingMode = mode;
+      const btnRetail = document.getElementById('btn-mode-retail');
+      const btnWholesale = document.getElementById('btn-mode-wholesale');
+      const statusText = document.getElementById('mode-status-text');
+      const quickSwitch = document.getElementById('mode-quick-switch');
+      const drawerBadge = document.getElementById('drawer-mode-badge');
+
+      if (mode === 'retail') {
+        btnRetail.className = 'px-2.5 py-1.5 rounded-md font-bold transition bg-amz-orange text-amz-dark shadow';
+        btnWholesale.className = 'px-2.5 py-1.5 rounded-md font-bold transition text-gray-200 hover:text-white';
+        statusText.innerHTML = 'أنت تتصفح الآن بـ <span class="text-amz-teal underline">أسعار القطاعي للأفراد</span> — هل لديك محل أو مكتبة؟';
+        quickSwitch.textContent = 'اضغط هنا لعرض أسعار الجملة والكراتين';
+        quickSwitch.setAttribute('onclick', "setPricingMode('wholesale')");
+        drawerBadge.textContent = 'قطاعي';
+      } else {
+        btnWholesale.className = 'px-2.5 py-1.5 rounded-md font-bold transition bg-amz-orange text-amz-dark shadow';
+        btnRetail.className = 'px-2.5 py-1.5 rounded-md font-bold transition text-gray-200 hover:text-white';
+        statusText.innerHTML = 'وضع <span class="text-green-700 font-black">أسعار الجملة للتجار والمكتبات</span> مُفعّل الآن — الأسعار للقطعة داخل الكرتونة';
+        quickSwitch.textContent = 'العودة لأسعار القطاعي';
+        quickSwitch.setAttribute('onclick', "setPricingMode('retail')");
+        drawerBadge.textContent = 'جملة (تجار)';
+      }
+
+      renderProducts();
+      updateCartUI();
+      showToast(mode === 'wholesale' ? 'تم تفعيل قائمة أسعار الجملة للتجار 🏷️' : 'تم التبديل إلى أسعار القطاعي 🛍️', 'info');
+    }
+
+    // Select Category from Tabs or Cards
+    function selectCategoryTab(cat) {
+      activeCategory = cat;
+      document.getElementById('search-category').value = cat;
+      
+      // Update active tab styling
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.classList.remove('font-bold', 'text-amz-orange');
+      });
+      const matchingBtn = Array.from(document.querySelectorAll('.cat-tab')).find(b => b.getAttribute('onclick').includes(`'${cat}'`));
+      if (matchingBtn) {
+        matchingBtn.classList.add('font-bold', 'text-amz-orange');
+      }
+
+      filterProducts();
+      scrollToSection('catalog');
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      selectCategoryTab('all');
+    }
+
+    // Filter and Render Products
+    function filterProducts() {
+      const searchVal = document.getElementById('search-input').value.trim().toLowerCase();
+      const catSelect = document.getElementById('search-category').value;
+      const sortVal = document.getElementById('sort-select').value;
+      activeCategory = catSelect;
+
+      let filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchesSearch = !searchVal || 
+          p.name.toLowerCase().includes(searchVal) || 
+          p.code.toLowerCase().includes(searchVal) ||
+          p.desc.toLowerCase().includes(searchVal);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortVal === 'price-asc') {
+        filtered.sort((a, b) => (pricingMode === 'retail' ? a.retailPrice - b.retailPrice : a.wholesalePrice - b.wholesalePrice));
+      } else if (sortVal === 'price-desc') {
+        filtered.sort((a, b) => (pricingMode === 'retail' ? b.retailPrice - a.retailPrice : b.wholesalePrice - a.wholesalePrice));
+      }
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list = products) {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('products-count-badge');
+
+      countBadge.textContent = `${list.length} منتج`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = list.map(product => {
+        const activePrice = pricingMode === 'retail' ? product.retailPrice : product.wholesalePrice;
+        const isUrl = product.icon && product.icon.startsWith('http');
+
+        return `
+          <div class="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-lg transition flex flex-col justify-between overflow-hidden group">
+            <!-- Image / Visual Area -->
+            <div onclick="openProductModal(${product.id})" class="relative h-48 bg-gradient-to-br ${product.colorBg || 'from-gray-50 to-gray-100'} flex items-center justify-center cursor-pointer overflow-hidden p-4">
+              ${product.badge ? `<span class="absolute top-2.5 right-2.5 bg-amz-dark text-amz-orange text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">${product.badge}</span>` : ''}
+              <span class="absolute top-2.5 left-2.5 bg-white/90 text-gray-700 font-mono text-[11px] font-bold px-2 py-0.5 rounded border border-gray-200">${product.code}</span>
+              
+              ${isUrl 
+                ? `<img src="${product.icon}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'text-6xl\\'>🎁</span>'" class="max-h-full object-contain group-hover:scale-105 transition duration-300">`
+                : `<span class="text-7xl group-hover:scale-110 transition duration-300 select-none">${product.icon}</span>`
+              }
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] text-amz-teal font-bold mb-1">${product.categoryLabel}</div>
+                <h3 onclick="openProductModal(${product.id})" class="font-bold text-sm sm:text-base text-gray-900 hover:text-amz-teal cursor-pointer line-clamp-2 leading-snug mb-1.5">
+                  ${product.name}
+                </h3>
+
+                <!-- Stars -->
+                <div class="flex items-center gap-1 text-xs mb-2">
+                  <span class="text-amz-orange tracking-tighter">★★★★★</span>
+                  <span class="text-gray-500">(${product.reviews})</span>
+                </div>
+
+                <!-- Price Display -->
+                <div class="mt-2">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-2xl font-black text-gray-900">${activePrice}</span>
+                    <span class="text-xs font-bold text-gray-600">ج.م ${pricingMode === 'wholesale' ? '/ للقطعة' : ''}</span>
+                  </div>
+                  
+                  ${pricingMode === 'wholesale' 
+                    ? `<div class="mt-1 inline-block bg-green-50 text-green-800 border border-green-200 text-[11px] font-bold px-2 py-0.5 rounded">
+                         تعبئة الكرتونة: ${product.moq} قطعة (الإجمالي: ${activePrice * product.moq} ج.م)
+                       </div>`
+                    : `<div class="text-[11px] text-gray-500 mt-0.5">متاح سعر خاص للجملة والكراتين</div>`
+                  }
+                </div>
+
+                <!-- Stock Status -->
+                <div class="mt-2.5 flex items-center gap-1.5 text-xs text-green-700 font-bold">
+                  <span class="w-2 h-2 rounded-full bg-green-600"></span>
+                  <span>متوفر في المخازن - تسليم فوري</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="mt-4 pt-3 border-t border-gray-100 flex gap-2">
+                <button onclick="addToCart(${product.id})" class="flex-1 bg-amz-yellow hover:bg-amz-yellowHover text-gray-900 font-extrabold py-2 px-3 rounded-full text-xs sm:text-sm shadow-xs transition active:scale-95">
+                  ${pricingMode === 'wholesale' ? `+ أضف كرتونة (${product.moq})` : '+ أضف إلى السلة'}
+                </button>
+                <button onclick="openProductModal(${product.id})" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-full text-xs font-bold transition" title="تفاصيل">
+                  تفاصيل
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Quick View Modal
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const isUrl = p.icon && p.icon.startsWith('http');
+
+      document.getElementById('product-modal-content').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="bg-gradient-to-br ${p.colorBg || 'from-gray-50 to-gray-100'} p-8 flex items-center justify-center relative min-h-[240px]">
+            <span class="absolute top-3 left-3 bg-white text-gray-800 font-mono text-xs font-bold px-2.5 py-1 rounded shadow-xs">${p.code}</span>
+            ${isUrl 
+              ? `<img src="${p.icon}" alt="${p.name}" class="max-h-56 object-contain">`
+              : `<span class="text-8xl">${p.icon}</span>`
+            }
+          </div>
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2">
+                <span class="text-xs font-bold text-amz-teal">${p.categoryLabel}</span>
+                <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg">✕</button>
+              </div>
+              <h3 class="text-xl font-black text-gray-900 mt-1">${p.name}</h3>
+              <p class="text-sm text-gray-600 mt-3 leading-relaxed">${p.desc}</p>
+
+              <div class="mt-4 bg-gray-50 rounded-xl p-3.5 border border-gray-200 space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">سعر القطاعي:</span>
+                  <span class="font-extrabold text-gray-900">${p.retailPrice} ج.م</span>
+                </div>
+                <div class="flex justify-between text-green-700">
+                  <span class="font-bold">سعر الجملة (للقطعة):</span>
+                  <span class="font-black">${p.wholesalePrice} ج.م</span>
+                </div>
+                <div class="flex justify-between text-gray-600 border-t border-gray-200 pt-2">
+                  <span>تعبئة الكرتونة (MOQ):</span>
+                  <span class="font-bold">${p.moq} قطعة (${p.wholesalePrice * p.moq} ج.م للكرتونة)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex gap-2">
+              <button onclick="addToCart(${p.id}); closeProductModal();" class="flex-1 bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold py-3 rounded-xl text-sm shadow transition">
+                أضف للسلة الآن
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    // Cart Functions
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const qtyToAdd = pricingMode === 'wholesale' ? product.moq : 1;
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({ id: productId, qty: qtyToAdd });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة ✓`, 'success');
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      const product = products.find(p => p.id === productId);
+      if (!item || !product) return;
+
+      const step = pricingMode === 'wholesale' ? product.moq : 1;
+      item.qty += delta * step;
+
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem('nha_cart', JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-price');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-5xl mb-3">🛒</div>
+            <p class="font-bold text-gray-700">سلة المشتريات فارغة حالياً</p>
+            <p class="text-xs text-gray-500 mt-1">تصفح الألعاب وأضف ما يناسبك لطلبه عبر الواتساب</p>
+          </div>
+        `;
+        totalEl.textContent = '0 ج.م';
+        return;
+      }
+
+      let grandTotal = 0;
+      container.innerHTML = cart.map(item => {
+        const p = products.find(prod => prod.id === item.id);
+        if (!p) return '';
+        const unitPrice = pricingMode === 'retail' ? p.retailPrice : p.wholesalePrice;
+        const lineTotal = unitPrice * item.qty;
+        grandTotal += lineTotal;
+
+        return `
+          <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-2xl shrink-0">
+                ${p.icon && p.icon.startsWith('http') ? '🎁' : p.icon}
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono text-gray-500">${p.code}</div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 truncate">${p.name}</h4>
+                <div class="text-xs text-amz-teal font-extrabold mt-0.5">${unitPrice} ج.م × ${item.qty} = ${lineTotal} ج.م</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-gray-50">
+                <button onclick="updateCartQty(${p.id}, 1)" class="px-2 py-1 hover:bg-gray-200 font-bold text-xs">+</button>
+                <span class="px-2 py-1 text-xs font-extrabold">${item.qty}</span>
+                <button onclick="updateCartQty(${p.id}, -1)" class="px-2 py-1 hover:bg-gray-200 font-bold text-xs">-</button>
+              </div>
+              <button onclick="removeFromCart(${p.id})" class="text-[11px] text-red-600 hover:underline">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `${grandTotal.toLocaleString()} ج.م`;
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // WhatsApp Checkout
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('السلة فارغة! أضف منتجات أولاً', 'error');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('يرجى إدخال الاسم ورقم الموبايل والعنوان لإتمام الطلب', 'error');
+        return;
+      }
+
+      const orderType = pricingMode === 'wholesale' ? 'طلب جملة (تجار / مكتبات)' : 'طلب قطاعي (أفراد)';
+      let total = 0;
+      let itemsText = '';
+
+      cart.forEach((item, index) => {
+        const p = products.find(prod => prod.id === item.id);
+        if (!p) return;
+        const price = pricingMode === 'retail' ? p.retailPrice : p.wholesalePrice;
+        const sub = price * item.qty;
+        total += sub;
+        itemsText += `${index + 1}. [${p.code}] ${p.name}\n   الكمية: ${item.qty} قطعة × ${price} ج.م = ${sub} ج.م\n`;
+      });
+
+      const message = `مرحباً شركة *N.H.A. For Import & Export* 👋\n` +
+        `أرغب في تأكيد الطلب التالي من الموقع:\n\n` +
+        `📌 *نوع الطلب:* ${orderType}\n` +
+        `👤 *الاسم:* ${name}\n` +
+        `📱 *الموبايل:* ${phone}\n` +
+        `📍 *العنوان:* ${address}\n\n` +
+        `🛒 *الأصناف المطلوبة:*\n${itemsText}\n` +
+        `💰 *الإجمالي التقديري:* ${total.toLocaleString()} ج.م`;
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // Custom Import From China Form
+    function formatImportMessage() {
+      const prod = document.getElementById('imp-product').value.trim();
+      const cat = document.getElementById('imp-category').value;
+      const qty = document.getElementById('imp-qty').value.trim();
+      const phone = document.getElementById('imp-phone').value.trim();
+      const name = document.getElementById('imp-name').value.trim();
+      const city = document.getElementById('imp-city').value.trim();
+      const notes = document.getElementById('imp-notes').value.trim();
+
+      return `مرحباً قسم الاستيراد بشركة *N.H.A. For Import & Export* 🚢🇨🇳\n` +
+        `لدي طلب استيراد منتج من الصين لحساب الغير:\n\n` +
+        `📦 *المنتج المطلوب:* ${prod}\n` +
+        `🏷️ *المجال:* ${cat}\n` +
+        `🔢 *الكمية التقديرية:* ${qty}\n` +
+        `👤 *الاسم / الشركة:* ${name}\n` +
+        `📱 *رقم التواصل:* ${phone}\n` +
+        (city ? `📍 *المحافظة:* ${city}\n` : '') +
+        (notes ? `📝 *مواصفات إضافية:* ${notes}\n` : '') +
+        `\nبرجاء التواصل لتوضيح التكلفة ومدة التوريد.`;
+    }
+
+    function submitImportRequest(e) {
+      e.preventDefault();
+      const msg = formatImportMessage();
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function copyImportRequest() {
+      const prod = document.getElementById('imp-product').value.trim();
+      if (!prod) {
+        showToast('اكتب اسم المنتج أولاً لنسخ الطلب', 'error');
+        return;
+      }
+      const msg = formatImportMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = msg;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('تم نسخ تفاصيل طلب الاستيراد ✓', 'success');
+    }
+
+    // Admin Modal Functions
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-cat').value;
+      const catLabels = {
+        rc: 'سيارات وريموت كنترول',
+        dolls: 'عرائس وبنات',
+        edu: 'ألعاب تعليمية وذكاء',
+        large: 'ألعاب كبيرة ومراجيح',
+        action: 'أكشن ومجسمات'
+      };
+
+      const newProd = {
+        id: Date.now(),
+        code: document.getElementById('new-code').value.trim(),
+        name: document.getElementById('new-name').value.trim(),
+        category: cat,
+        categoryLabel: catLabels[cat] || 'ألعاب أطفال',
+        retailPrice: Number(document.getElementById('new-retail').value),
+        wholesalePrice: Number(document.getElementById('new-wholesale').value),
+        moq: Number(document.getElementById('new-moq').value) || 12,
+        rating: 5.0,
+        reviews: 1,
+        icon: document.getElementById('new-img').value.trim() || '🎁',
+        colorBg: 'from-amber-50 to-orange-100',
+        badge: 'مضاف حديثاً',
+        desc: document.getElementById('new-desc').value.trim() || 'متوفر في مخازن شركة N.H.A. للتسليم الفوري جملة وقطاعي.'
+      };
+
+      products.unshift(newProd);
+      localStorage.setItem('nha_products', JSON.stringify(products));
+      renderProducts();
+      closeAdminModal();
+      e.target.reset();
+      showToast('تمت إضافة اللعبة لكتالوج المخزن بنجاح ✓', 'success');
+    }
+
+    function resetDemoProducts() {
+      localStorage.removeItem('nha_products');
+      products = [...defaultProducts];
+      renderProducts();
+      closeAdminModal();
+      showToast('تمت استعادة المنتجات الافتراضية', 'info');
+    }
+
+    // Utility Helpers
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-gray-900 border-r-4 border-green-500 text-white',
+        error: 'bg-gray-900 border-r-4 border-red-500 text-white',
+        info: 'bg-gray-900 border-r-4 border-amz-orange text-white'
+      };
+      toast.className = `${colors[type]} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
