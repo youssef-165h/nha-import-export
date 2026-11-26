@@ -1244,5 +1244,67 @@
       }, 3000);
     }
   </script>
+  <div id="wholesaleGateModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:12px;padding:24px;text-align:right;font-family:Cairo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+    <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">دخول أسعار الجملة للتجار</h3>
+    <p style="margin:0 0 16px;font-size:14px;color:#444;line-height:1.6;">
+      للاطلاع على أسعار الجملة، يرجى طلب الباس كود أولاً عبر واتساب ثم إدخاله هنا.
+    </p>
+    <a id="requestWholesaleCodeBtn"
+       href="https://wa.me/201223454431?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A8%D8%A7%D8%B3%20%D9%83%D9%88%D8%AF%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9%20%D9%85%D9%86%20N.H.A."
+       target="_blank" rel="noopener"
+       style="display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px;">
+      طلب الباس كود على واتساب (01223454431)
+    </a>
+    <input id="wholesalePassInput" type="password" placeholder="أدخل الباس كود هنا"
+           style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:14px;">
+    <div id="wholesalePassError" style="display:none;color:#dc2626;font-size:13px;margin-bottom:10px;">
+      الباس كود غير صحيح، تواصل معنا على واتساب للحصول على الكود الصحيح.
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" onclick="closeWholesaleModal()"
+              style="padding:9px 14px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;cursor:pointer;">إلغاء</button>
+      <button type="button" onclick="verifyWholesaleCode()"
+              style="padding:9px 18px;border:none;background:#f97316;color:#fff;font-weight:700;border-radius:8px;cursor:pointer;">تأكيد الدخول</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ALLOWED_WHOLESALE_CODES = ["NHA2026"];
+  let wholesaleUnlocked = false;
+  let pendingWholesaleAction = null;
+
+  function openWholesaleGate(onSuccessCallback) {
+    if (wholesaleUnlocked) {
+      if (typeof onSuccessCallback === "function") onSuccessCallback();
+      return;
+    }
+    pendingWholesaleAction = onSuccessCallback || null;
+    document.getElementById("wholesalePassInput").value = "";
+    document.getElementById("wholesalePassError").style.display = "none";
+    document.getElementById("wholesaleGateModal").style.display = "flex";
+    document.getElementById("wholesalePassInput").focus();
+  }
+
+  function closeWholesaleModal() {
+    document.getElementById("wholesaleGateModal").style.display = "none";
+    pendingWholesaleAction = null;
+  }
+
+  function verifyWholesaleCode() {
+    const entered = document.getElementById("wholesalePassInput").value.trim();
+    if (ALLOWED_WHOLESALE_CODES.includes(entered)) {
+      wholesaleUnlocked = true;
+      document.getElementById("wholesaleGateModal").style.display = "none";
+      if (typeof pendingWholesaleAction === "function") {
+        pendingWholesaleAction();
+      }
+      pendingWholesaleAction = null;
+    } else {
+      document.getElementById("wholesalePassError").style.display = "block";
+    }
+  }
+</script>
 </body>
 </html>
