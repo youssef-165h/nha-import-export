@@ -754,6 +754,10 @@
 
     // Switch between Retail & Wholesale Modes
     function setPricingMode(mode) {
+      if (mode === 'wholesale' && !wholesaleUnlocked) {
+    openWholesaleGate(() => setPricingMode('wholesale'));
+    return;
+  }
       pricingMode = mode;
       const btnRetail = document.getElementById('btn-mode-retail');
       const btnWholesale = document.getElementById('btn-mode-wholesale');
@@ -1271,7 +1275,7 @@
 </div>
 
 <script>
-  const ALLOWED_WHOLESALE_CODES = ["NHA2026"];
+  const ALLOWED_WHOLESALE_CODES = ["NHA2026", "VIP2026", "TOY100"];
   let wholesaleUnlocked = false;
   let pendingWholesaleAction = null;
 
