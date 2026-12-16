@@ -456,7 +456,7 @@
         <h4 class="font-extrabold text-base text-white mb-3">إعدادات رقم واتساب المبيعات</h4>
         <p class="text-xs text-gray-300 mb-2">الرقم الذي يستقبل طلبات السلة والاستيراد:</p>
         <div class="flex gap-2">
-          <input type="text" id="footer-whatsapp-input" class="bg-amz-dark border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white w-full focus:outline-none focus:border-amz-orange" dir="ltr" placeholder="201000000000">
+          <input type="text" id="footer-whatsapp-input" class="bg-amz-dark border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white w-full focus:outline-none focus:border-amz-orange" dir="ltr" placeholder="201223454431">
           <button onclick="saveWhatsAppNumber()" class="bg-amz-orange text-amz-dark font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-amz-orangeHover shrink-0">حفظ</button>
         </div>
         <p class="text-[11px] text-gray-400 mt-1.5">اكتب الرقم بكود الدولة (مثال: 201012345678)</p>
@@ -731,7 +731,7 @@
     let cart = JSON.parse(localStorage.getItem('nha_cart')) || [];
     let pricingMode = 'retail'; // 'retail' | 'wholesale'
     let activeCategory = 'all';
-    let whatsappNumber = localStorage.getItem('nha_whatsapp') || '201000000000';
+    let whatsappNumber = localStorage.getItem('nha_whatsapp') || '201223454431';
 
     // Initialize App
     window.addEventListener('DOMContentLoaded', () => {
