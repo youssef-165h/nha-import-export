@@ -982,22 +982,25 @@ function renderProducts(list = products) {
 
     // Cart Functions
     function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
+  const product = products.find(p => p.id === productId);
+  if (!product) {
+    showToast('تعذر العثور على المنتج', 'error');
+    return;
+  }
 
-      const qtyToAdd = pricingMode === 'wholesale' ? product.moq : 1;
-      const existing = cart.find(item => item.id === productId);
+  const stepQty = (pricingMode === 'wholesale' && Number(product.moq) > 0) ? Number(product.moq) : 1;
+  const existing = cart.find(cartItem => cartItem.id === productId);
 
-      if (existing) {
-        existing.qty += qtyToAdd;
-      } else {
-        cart.push({ id: productId, qty: qtyToAdd });
-      }
+  if (existing) {
+    existing.qty += stepQty;
+  } else {
+    cart.push({ id: productId, qty: stepQty });
+  }
 
-      saveCart();
-      updateCartUI();
-      showToast(`تمت إضافة "${product.name}" إلى السلة ✓`, 'success');
-    }
+  saveCart();
+  updateCartUI();
+  showToast(`تمت إضافة "${product.name}" إلى السلة ✓`, 'success');
+}
 
     function updateCartQty(productId, delta) {
       const item = cart.find(i => i.id === productId);
