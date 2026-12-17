@@ -740,14 +740,15 @@
       if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
       return raw.replace(/^images\/products\//i, '').replace(/^\.\//, '').replace(/^\//, '');
     }
-
-    function getWebPrice(item) {
-      const val = item && item.price !== undefined && item.price !== null
-        ? item.price
-        : (item && item.retailPrice !== undefined ? item.retailPrice : item.wholesalePrice);
-      const num = Number(val);
-      return Number.isFinite(num) ? num : 0;
-    }
+function getWebPrice(item) {
+  const val = item && item.price !== undefined && item.price !== null
+    ? item.price
+    : (item && item.retailPrice !== undefined ? item.retailPrice : item.wholesalePrice);
+  const num = Number(val);
+  if (!Number.isFinite(num)) return 0;
+  const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+  return Number.isInteger(rounded) ? rounded : Number(rounded.toFixed(2));
+}
 
     // Initialize App
     window.addEventListener('DOMContentLoaded', () => {
