@@ -882,11 +882,11 @@ function renderProducts(list = products) {
     return `
       <div class="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-lg transition flex flex-col justify-between overflow-hidden group">
         <!-- Image / Visual Area -->
-        <div onclick="openProductModal(${product.id})" class="relative h-48 bg-gradient-to-br ${product.colorBg || 'from-gray-50 to-gray-100'} flex items-center justify-center cursor-pointer p-2">
-          ${product.badge ? `<span class="absolute top-2.5 right-2.5 bg-amz-dark text-amz-orange text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">${product.badge}</span>` : ''}
-          <span class="absolute top-2.5 left-2.5 bg-white/90 text-gray-700 font-mono text-[11px] font-bold px-2 py-0.5 rounded border border-gray-200">${product.code || ''}</span>
+        <div onclick="openProductModal(${product.id})" class="relative h-48 bg-gradient-to-br ${product.colorBg || 'from-gray-50 to-gray-100'} flex items-center justify-center cursor-pointer p-2 overflow-hidden">
+          ${product.badge ? `<span class="absolute top-2.5 right-2.5 z-10 bg-amz-dark text-amz-orange text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">${product.badge}</span>` : ''}
+          <span class="absolute top-2.5 left-2.5 z-10 bg-white/90 text-gray-700 font-mono text-[11px] font-bold px-2 py-0.5 rounded border border-gray-200">${product.code || ''}</span>
           ${imgSrc
-            ? `<img src="${imgSrc}" alt="${product.name}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"><span style="display:none" class="text-6xl">🧸</span>`
+            ? `<img src="${imgSrc}" alt="${product.name}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" class="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-300 ease-out"><span style="display:none" class="text-6xl">🧸</span>`
             : `<span class="text-7xl group-hover:scale-110 transition duration-300 select-none">🧸</span>`
           }
         </div>
@@ -916,12 +916,9 @@ function renderProducts(list = products) {
           </div>
 
           <!-- Actions -->
-          <div class="mt-4 pt-3 border-t border-gray-100 flex gap-2">
-            <button onclick="addToCart(${product.id})" class="flex-1 bg-amz-yellow hover:bg-amz-yellowHover text-gray-900 font-extrabold py-2 px-3 rounded-full text-xs sm:text-sm shadow-xs transition active:scale-95">
+          <div class="mt-4 pt-3 border-t border-gray-100">
+            <button onclick="addToCart(${product.id})" class="w-full bg-amz-yellow hover:bg-amz-yellowHover text-gray-900 font-extrabold py-2.5 px-3 rounded-full text-xs sm:text-sm shadow-xs transition active:scale-95">
               أضف إلى السلة
-            </button>
-            <button onclick="openProductModal(${product.id})" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-full text-xs font-bold transition" title="تفاصيل">
-              تفاصيل
             </button>
           </div>
         </div>
@@ -932,54 +929,52 @@ function renderProducts(list = products) {
 
     // Quick View Modal
     function openProductModal(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-      const isUrl = p.icon && p.icon.startsWith('http');
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+  const imgSrc = getProductImageUrl(p);
+  const price = getWebPrice(p);
 
-      document.getElementById('product-modal-content').innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2">
-          <div class="bg-gradient-to-br ${p.colorBg || 'from-gray-50 to-gray-100'} p-8 flex items-center justify-center relative min-h-[240px]">
-            <span class="absolute top-3 left-3 bg-white text-gray-800 font-mono text-xs font-bold px-2.5 py-1 rounded shadow-xs">${p.code}</span>
-            ${isUrl 
-              ? `<img src="${p.icon}" alt="${p.name}" class="max-h-56 object-contain">`
-              : `<span class="text-8xl">${p.icon}</span>`
-            }
+  document.getElementById('product-modal-content').innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="bg-gradient-to-br ${p.colorBg || 'from-gray-50 to-gray-100'} p-8 flex items-center justify-center relative min-h-[240px]">
+        <span class="absolute top-3 left-3 bg-white text-gray-800 font-mono text-xs font-bold px-2.5 py-1 rounded shadow-xs">${p.code || ''}</span>
+        ${imgSrc
+          ? `<img src="${imgSrc}" alt="${p.name}" class="max-h-64 object-contain">`
+          : `<span class="text-8xl">🧸</span>`
+        }
+      </div>
+      <div class="p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-xs font-bold text-amz-teal">${p.categoryLabel || ''}${p.packaging ? ` · ${p.packaging}` : ''}</span>
+            <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg">✕</button>
           </div>
-          <div class="p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-start gap-2">
-                <span class="text-xs font-bold text-amz-teal">${p.categoryLabel}</span>
-                <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg">✕</button>
-              </div>
-              <h3 class="text-xl font-black text-gray-900 mt-1">${p.name}</h3>
-              <p class="text-sm text-gray-600 mt-3 leading-relaxed">${p.desc}</p>
+          <h3 class="text-xl font-black text-gray-900 mt-1">${p.name}</h3>
+          <p class="text-sm text-gray-600 mt-3 leading-relaxed">${p.desc || 'متوفر للتسليم الفوري من مخازن الشركة.'}</p>
 
-              <div class="mt-4 bg-gray-50 rounded-xl p-3.5 border border-gray-200 space-y-2 text-xs sm:text-sm">
-                <div class="flex justify-between">
-                  <span class="text-gray-600">سعر القطاعي:</span>
-                  <span class="font-extrabold text-gray-900">${p.retailPrice} ج.م</span>
-                </div>
-                <div class="flex justify-between text-green-700">
-                  <span class="font-bold">سعر الجملة (للقطعة):</span>
-                  <span class="font-black">${p.wholesalePrice} ج.م</span>
-                </div>
-                <div class="flex justify-between text-gray-600 border-t border-gray-200 pt-2">
-                  <span>تعبئة الكرتونة (MOQ):</span>
-                  <span class="font-bold">${p.moq} قطعة (${p.wholesalePrice * p.moq} ج.م للكرتونة)</span>
-                </div>
-              </div>
+          <div class="mt-4 bg-gray-50 rounded-xl p-3.5 border border-gray-200 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-600">سعر WEB:</span>
+              <span class="font-extrabold text-gray-900">${price} ج.م</span>
             </div>
-
-            <div class="mt-6 flex gap-2">
-              <button onclick="addToCart(${p.id}); closeProductModal();" class="flex-1 bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold py-3 rounded-xl text-sm shadow transition">
-                أضف للسلة الآن
-              </button>
-            </div>
+            ${p.packaging ? `
+            <div class="flex justify-between border-t border-gray-200 pt-2 text-gray-600">
+              <span>التعبئة:</span>
+              <span class="font-bold">${p.packaging}</span>
+            </div>` : ''}
           </div>
         </div>
-      `;
-      document.getElementById('product-modal').classList.remove('hidden');
-    }
+
+        <div class="mt-6 flex gap-2">
+          <button onclick="addToCart(${p.id}); closeProductModal();" class="flex-1 bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold py-3 rounded-xl text-sm shadow transition">
+            أضف للسلة الآن
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('product-modal').classList.remove('hidden');
+}
 
     function closeProductModal() {
       document.getElementById('product-modal').classList.add('hidden');
@@ -1054,7 +1049,7 @@ function renderProducts(list = products) {
       container.innerHTML = cart.map(item => {
         const p = products.find(prod => prod.id === item.id);
         if (!p) return '';
-        const unitPrice = pricingMode === 'retail' ? p.retailPrice : p.wholesalePrice;
+        const unitPrice = getWebPrice(p);
         const lineTotal = unitPrice * item.qty;
         grandTotal += lineTotal;
 
@@ -1062,7 +1057,7 @@ function renderProducts(list = products) {
           <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-2xl shrink-0">
-                ${p.icon && p.icon.startsWith('http') ? '🎁' : p.icon}
+                ${getProductImageUrl(p) ? `<img src="${getProductImageUrl(p)}" class="w-full h-full object-contain rounded-lg">` : '🧸'}
               </div>
               <div class="min-w-0">
                 <div class="text-[10px] font-mono text-gray-500">${p.code}</div>
