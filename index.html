@@ -423,4 +423,923 @@
       <div>
         <h4 class="font-extrabold text-base text-amz-orange mb-3">عن N.H.A. For Import & Export</h4>
         <p class="text-gray-300 text-xs leading-relaxed">
-          ش
+          شركة رائدة في استيراد وتوزيع لعب الأطفال من الصين بالجملة والقطاعي، مع مخازن مجهزة ومناديب مبيعات، بالإضافة لتقديم خدمات الاستيراد المتكاملة لحساب الغير في كافة المجالات.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-base text-white mb-3">أقسام المتجر</h4>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><button onclick="selectCategoryTab('rc')" class="hover:text-amz-orange">سيارات وريموت كنترول</button></li>
+          <li><button onclick="selectCategoryTab('dolls')" class="hover:text-amz-orange">عرائس ومطابخ بنات</button></li>
+          <li><button onclick="selectCategoryTab('edu')" class="hover:text-amz-orange">ألعاب تعليمية وتنمية ذكاء</button></li>
+          <li><button onclick="selectCategoryTab('large')" class="hover:text-amz-orange">سكوتر وألعاب كبيرة</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-base text-white mb-3">خدمات التجار والاستيراد</h4>
+        <ul class="space-y-2 text-xs text-gray-300">
+          <li><button onclick="setPricingMode('wholesale'); scrollToSection('catalog')" class="hover:text-amz-orange">قائمة أسعار الجملة والكراتين</button></li>
+          <li><a href="#china-import" class="hover:text-amz-orange">طلب استيراد بضائع من الصين</a></li>
+          <li><button onclick="openAdminModal()" class="hover:text-amz-orange">لوحة إدارة المخزن (إضافة أصناف)</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-base text-white mb-3">إعدادات رقم واتساب المبيعات</h4>
+        <p class="text-xs text-gray-300 mb-2">الرقم الذي يستقبل طلبات السلة والاستيراد:</p>
+        <div class="flex gap-2">
+          <input type="text" id="footer-whatsapp-input" class="bg-amz-dark border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white w-full focus:outline-none focus:border-amz-orange" dir="ltr" placeholder="201223454431">
+          <button onclick="saveWhatsAppNumber()" class="bg-amz-orange text-amz-dark font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-amz-orangeHover shrink-0">حفظ</button>
+        </div>
+        <p class="text-[11px] text-gray-400 mt-1.5">اكتب الرقم بكود الدولة (مثال: 201012345678)</p>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="bg-amz-dark py-5 px-4 text-center border-t border-gray-700">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-gray-400">
+        <span class="font-black text-white text-sm" dir="ltr">N.H.A. For Import & Export</span>
+        <span class="hidden sm:inline">•</span>
+        <span>جميع الحقوق محفوظة © 2026 — للاستيراد والتصدير ولعب الأطفال</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SHOPPING CART DRAWER ================= -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-xs" onclick="toggleCart(false)">
+    <div class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl flex flex-col drawer-enter" onclick="event.stopPropagation()">
+      <!-- Drawer Header -->
+      <div class="bg-amz-dark text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
+            <span>🛒 سلة المشتريات</span>
+            <span id="drawer-mode-badge" class="text-[11px] bg-amz-orange text-amz-dark px-2 py-0.5 rounded-full font-black">قطاعي</span>
+          </h3>
+          <p class="text-xs text-gray-300">راجع طلبك وأرسله مباشرة لمبيعات الشركة</p>
+        </div>
+        <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-gray-700 text-gray-300 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Checkout Form & Total -->
+      <div id="cart-footer" class="border-t border-gray-200 bg-white p-4 space-y-3">
+        <div class="space-y-2">
+          <input type="text" id="cust-name" placeholder="الاسم بالكامل / اسم المحل *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-amz-orange">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="tel" id="cust-phone" placeholder="رقم الموبايل *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-amz-orange" dir="ltr">
+            <input type="text" id="cust-address" placeholder="المحافظة / العنوان *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-amz-orange">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+          <span class="text-sm font-bold text-gray-700">الإجمالي التقديري:</span>
+          <span id="cart-total-price" class="text-xl font-black text-amz-dark">0 ج.م</span>
+        </div>
+
+        <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+          <span>📲 إتمام الطلب عبر واتساب المبيعات</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRODUCT QUICK VIEW MODAL ================= -->
+  <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4" onclick="closeProductModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div id="product-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN ADD PRODUCT MODAL ================= -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4" onclick="closeAdminModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-200 mb-4">
+        <h3 class="font-extrabold text-lg text-gray-900">📦 إضافة لعبة جديدة لكتالوج المخزن</h3>
+        <button onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">✕</button>
+      </div>
+      
+      <form onsubmit="addNewProduct(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">كود الصنف *</label>
+            <input type="text" id="new-code" required placeholder="مثال: NHA-109" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">القسم *</label>
+            <select id="new-cat" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white">
+              <option value="rc">سيارات وريموت كنترول</option>
+              <option value="dolls">عرائس وبنات</option>
+              <option value="edu">ألعاب تعليمية وذكاء</option>
+              <option value="large">ألعاب كبيرة ومراجيح</option>
+              <option value="action">أكشن ومجسمات</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">اسم اللعبة *</label>
+          <input type="text" id="new-name" required placeholder="مثال: سيارة سباق دريفت شحن 4×4" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">سعر القطاعي (ج.م) *</label>
+            <input type="number" id="new-retail" required min="1" placeholder="450" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">سعر القطعة جملة (ج.م) *</label>
+            <input type="number" id="new-wholesale" required min="1" placeholder="320" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">تعبئة الكرتونة (عدد القطع)</label>
+            <input type="number" id="new-moq" value="12" min="1" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">رمز تعبيري أو رابط صورة</label>
+            <input type="text" id="new-img" placeholder="🏎️ أو رابط صورة https://..." value="🎁" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">وصف مختصر ومواصفات</label>
+          <textarea id="new-desc" rows="2" placeholder="بطارية قابلة للشحن، إضاءة LED، خامة ممتازة..." class="w-full border border-gray-300 rounded-lg px-3 py-2"></textarea>
+        </div>
+
+        <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+          <button type="button" onclick="resetDemoProducts()" class="text-xs text-red-600 hover:underline">استعادة المنتجات الافتراضية</button>
+          <button type="submit" class="bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold px-5 py-2.5 rounded-xl transition">حفظ وإضافة للمتجر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Default Sample Toys Inventory for N.H.A. For Import & Export
+    const defaultProducts = [
+      {
+        id: 1,
+        code: 'NHA-101',
+        name: 'سيارة سباق دريفت 4×4 ريموت كنترول وشاحن',
+        category: 'rc',
+        categoryLabel: 'سيارات وريموت كنترول',
+        retailPrice: 480,
+        wholesalePrice: 340,
+        moq: 12,
+        rating: 4.9,
+        reviews: 42,
+        icon: '🏎️',
+        colorBg: 'from-red-50 to-orange-100',
+        badge: 'الأكثر مبيعاً',
+        desc: 'سيارة دفع رباعي عالية السرعة ببطارية ليثيوم قابلة للشحن، كاوتش مطاطي للدريفت، وإضاءة أمامية قوية.'
+      },
+      {
+        id: 2,
+        code: 'NHA-102',
+        name: 'طقم مطبخ الشيف الكبير بالصوت والإضاءة وبخار الماء',
+        category: 'dolls',
+        categoryLabel: 'عرائس وبنات',
+        retailPrice: 750,
+        wholesalePrice: 540,
+        moq: 6,
+        rating: 4.8,
+        reviews: 31,
+        icon: '🍳',
+        colorBg: 'from-pink-50 to-rose-100',
+        badge: 'مستورد جديد',
+        desc: 'مطبخ متكامل 42 قطعة مع حنفية مياه حقيقية، مؤثرات صوتية للطهي، وبخار آمن للأطفال.'
+      },
+      {
+        id: 3,
+        code: 'NHA-103',
+        name: 'حقيبة مكعبات البناء الذكية 250 قطعة ألوان زاهية',
+        category: 'edu',
+        categoryLabel: 'ألعاب تعليمية وذكاء',
+        retailPrice: 290,
+        wholesalePrice: 195,
+        moq: 24,
+        rating: 4.7,
+        reviews: 58,
+        icon: '🧩',
+        colorBg: 'from-blue-50 to-indigo-100',
+        badge: 'طلب مرتفع للمكتبات',
+        desc: 'مكعبات بلاستيك آمن ABS لتنمية الذكاء والمهارات الحركية للأطفال من سن 3 سنوات، داخل حقيبة بسوستة.'
+      },
+      {
+        id: 4,
+        code: 'NHA-104',
+        name: 'سكوتر أطفال 3 عجلات مضيئة ومقعد قابل للطي',
+        category: 'large',
+        categoryLabel: 'ألعاب كبيرة ومراجيح',
+        retailPrice: 890,
+        wholesalePrice: 650,
+        moq: 6,
+        rating: 4.9,
+        reviews: 27,
+        icon: '🛴',
+        colorBg: 'from-emerald-50 to-teal-100',
+        badge: 'خامة ممتازة',
+        desc: 'هيكل معدني متين يتحمل حتى 50 كجم، عجلات سيليكون مضيئة أثناء الحركة بدون بطاريات، وارتفاع قابل للتعديل.'
+      },
+      {
+        id: 5,
+        code: 'NHA-105',
+        name: 'حفار ونش إنشائي ضخم بالريموت كنترول والمعدن',
+        category: 'rc',
+        categoryLabel: 'سيارات وريموت كنترول',
+        retailPrice: 620,
+        wholesalePrice: 445,
+        moq: 12,
+        rating: 4.8,
+        reviews: 19,
+        icon: '🚜',
+        colorBg: 'from-amber-50 to-yellow-100',
+        badge: '',
+        desc: 'حفار بوم معدني يدور 360 درجة بالريموت، مزود ببطارية شحن وأصوات محاكاة واقعية.'
+      },
+      {
+        id: 6,
+        code: 'NHA-106',
+        name: 'عروسة الأميرة المتكلمة مع فساتين وإكسسوارات',
+        category: 'dolls',
+        categoryLabel: 'عرائس وبنات',
+        retailPrice: 320,
+        wholesalePrice: 215,
+        moq: 18,
+        rating: 4.6,
+        reviews: 34,
+        icon: '👸',
+        colorBg: 'from-purple-50 to-fuchsia-100',
+        badge: '',
+        desc: 'عروسة بمفاصل مرنة وشعر ناعم للتصفيف مع 3 فساتين إضافية ومرآة ومشط في علبة هدايا فاخرة.'
+      },
+      {
+        id: 7,
+        code: 'NHA-107',
+        name: 'تابلت تعليمي ناطق عربي وإنجليزي لتعليم الحروف والأرقام',
+        category: 'edu',
+        categoryLabel: 'ألعاب تعليمية وذكاء',
+        retailPrice: 240,
+        wholesalePrice: 160,
+        moq: 30,
+        rating: 4.7,
+        reviews: 63,
+        icon: '📱',
+        colorBg: 'from-cyan-50 to-sky-100',
+        badge: 'عرض الجملة',
+        desc: 'شاشة تفاعلية لتعليم الأطفال النطق الصحيح للحروف، الأرقام، الحيوانات، والأناشيد التعليمية.'
+      },
+      {
+        id: 8,
+        code: 'NHA-108',
+        name: 'روبوت الفضاء الراقص المضيء بالليزر والموسيقى',
+        category: 'action',
+        categoryLabel: 'أكشن ومجسمات',
+        retailPrice: 350,
+        wholesalePrice: 240,
+        moq: 18,
+        rating: 4.8,
+        reviews: 22,
+        icon: '🤖',
+        colorBg: 'from-slate-100 to-zinc-200',
+        badge: 'جديد بالمخزن',
+        desc: 'روبوت ذكي يتحرك في جميع الاتجاهات مع أضواء LED ثلاثية الأبعاد وموسيقى مرحة للأطفال.'
+      }
+    ];
+
+    // State Variables
+    let products = JSON.parse(localStorage.getItem('nha_products')) || defaultProducts;
+    let cart = JSON.parse(localStorage.getItem('nha_cart')) || [];
+    let pricingMode = 'retail'; // 'retail' | 'wholesale'
+    let activeCategory = 'all';
+    let whatsappNumber = localStorage.getItem('nha_whatsapp') || '201223454431';
+
+    function normalizeProductId(rawId, fallbackIndex = 0) {
+      if (rawId === undefined || rawId === null || rawId === '') {
+        return String(fallbackIndex + 1);
+      }
+      return String(rawId).trim();
+    }
+
+    function getProductImageUrl(item) {
+      const raw = (item && (item.image || item.icon)) || '';
+      if (!raw) return '';
+      if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+      return raw.replace(/^images\/products\//i, '').replace(/^\.\//, '').replace(/^\//, '');
+    }
+
+    function getWebPrice(item) {
+      const val = item && item.price !== undefined && item.price !== null
+        ? item.price
+        : (item && item.retailPrice !== undefined ? item.retailPrice : item.wholesalePrice);
+      const num = Number(val);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-whatsapp-input').value = whatsappNumber;
+      products = products.map((p, idx) => ({
+        ...p,
+        id: normalizeProductId(p.id || p.num, idx)
+      }));
+      updateCartUI();
+
+      fetch('products.json')
+        .then(res => res.ok ? res.json() : Promise.reject(res.status))
+        .then(data => {
+          if (Array.isArray(data) && data.length > 0) {
+            products = data.map((p, idx) => ({
+              ...p,
+              id: normalizeProductId(p.id || p.num, idx),
+              price: getWebPrice(p),
+              retailPrice: getWebPrice(p),
+              wholesalePrice: getWebPrice(p)
+            }));
+            localStorage.setItem('nha_products', JSON.stringify(products));
+          }
+          renderProducts();
+        })
+        .catch(() => {
+          renderProducts();
+        });
+    });
+
+    // Save WhatsApp Number
+    function saveWhatsAppNumber() {
+      const val = document.getElementById('footer-whatsapp-input').value.trim().replace(/\D/g, '');
+      if (!val || val.length < 10) {
+        showToast('يرجى إدخال رقم واتساب صحيح بكود الدولة', 'error');
+        return;
+      }
+      whatsappNumber = val;
+      localStorage.setItem('nha_whatsapp', whatsappNumber);
+      showToast('تم حفظ رقم واتساب المبيعات بنجاح ✓', 'success');
+    }
+
+    // Switch between Retail & Wholesale Modes
+    function setPricingMode(mode) {
+      if (mode === 'wholesale' && !wholesaleUnlocked) {
+        openWholesaleGate(() => setPricingMode('wholesale'));
+        return;
+      }
+      pricingMode = mode;
+      const btnRetail = document.getElementById('btn-mode-retail');
+      const btnWholesale = document.getElementById('btn-mode-wholesale');
+      const statusText = document.getElementById('mode-status-text');
+      const quickSwitch = document.getElementById('mode-quick-switch');
+      const drawerBadge = document.getElementById('drawer-mode-badge');
+
+      if (mode === 'retail') {
+        btnRetail.className = 'px-2.5 py-1.5 rounded-md font-bold transition bg-amz-orange text-amz-dark shadow';
+        btnWholesale.className = 'px-2.5 py-1.5 rounded-md font-bold transition text-gray-200 hover:text-white';
+        statusText.innerHTML = 'أنت تتصفح الآن بـ <span class="text-amz-teal underline">أسعار القطاعي للأفراد</span> — هل لديك محل أو مكتبة؟';
+        quickSwitch.textContent = 'اضغط هنا لعرض أسعار الجملة والكراتين';
+        quickSwitch.setAttribute('onclick', "setPricingMode('wholesale')");
+        drawerBadge.textContent = 'قطاعي';
+      } else {
+        btnWholesale.className = 'px-2.5 py-1.5 rounded-md font-bold transition bg-amz-orange text-amz-dark shadow';
+        btnRetail.className = 'px-2.5 py-1.5 rounded-md font-bold transition text-gray-200 hover:text-white';
+        statusText.innerHTML = 'وضع <span class="text-green-700 font-black">أسعار الجملة للتجار والمكتبات</span> مُفعّل الآن — الأسعار للقطعة داخل الكرتونة';
+        quickSwitch.textContent = 'العودة لأسعار القطاعي';
+        quickSwitch.setAttribute('onclick', "setPricingMode('retail')");
+        drawerBadge.textContent = 'جملة (تجار)';
+      }
+
+      renderProducts();
+      updateCartUI();
+      showToast(mode === 'wholesale' ? 'تم تفعيل قائمة أسعار الجملة للتجار 🏷️' : 'تم التبديل إلى أسعار القطاعي 🛍️', 'info');
+    }
+
+    // Select Category from Tabs or Cards
+    function selectCategoryTab(cat) {
+      activeCategory = cat;
+      document.getElementById('search-category').value = cat;
+      
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.classList.remove('font-bold', 'text-amz-orange');
+      });
+      const matchingBtn = Array.from(document.querySelectorAll('.cat-tab')).find(b => b.getAttribute('onclick').includes(`'${cat}'`));
+      if (matchingBtn) {
+        matchingBtn.classList.add('font-bold', 'text-amz-orange');
+      }
+
+      filterProducts();
+      scrollToSection('catalog');
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      selectCategoryTab('all');
+    }
+
+    // Filter and Render Products
+    function filterProducts() {
+      const searchVal = document.getElementById('search-input').value.trim().toLowerCase();
+      const catSelect = document.getElementById('search-category').value;
+      const sortVal = document.getElementById('sort-select').value;
+      activeCategory = catSelect;
+
+      let filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchesSearch = !searchVal || 
+          (p.name && p.name.toLowerCase().includes(searchVal)) || 
+          (p.code && String(p.code).toLowerCase().includes(searchVal)) ||
+          (p.desc && p.desc.toLowerCase().includes(searchVal));
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortVal === 'price-asc') {
+        filtered.sort((a, b) => getWebPrice(a) - getWebPrice(b));
+      } else if (sortVal === 'price-desc') {
+        filtered.sort((a, b) => getWebPrice(b) - getWebPrice(a));
+      }
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list = products) {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('products-count-badge');
+
+      countBadge.textContent = `${list.length} منتج`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = list.map((product, idx) => {
+        const pid = normalizeProductId(product.id, idx);
+        const activePrice = getWebPrice(product);
+        const imgSrc = getProductImageUrl(product);
+        const packagingText = product.packaging ? ` · ${product.packaging}` : '';
+
+        return `
+          <div class="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-lg transition flex flex-col justify-between overflow-hidden group">
+            <!-- Image / Visual Area -->
+            <div onclick="openProductModal('${pid}')" class="relative h-48 bg-gradient-to-br ${product.colorBg || 'from-gray-50 to-gray-100'} flex items-center justify-center cursor-pointer p-2 overflow-hidden">
+              ${product.badge ? `<span class="absolute top-2.5 right-2.5 z-10 bg-amz-dark text-amz-orange text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">${product.badge}</span>` : ''}
+              <span class="absolute top-2.5 left-2.5 z-10 bg-white/90 text-gray-700 font-mono text-[11px] font-bold px-2 py-0.5 rounded border border-gray-200">${product.code || ''}</span>
+              ${imgSrc
+                ? `<img src="${imgSrc}" alt="${product.name}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" class="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-300 ease-out"><span style="display:none" class="text-6xl">🧸</span>`
+                : `<span class="text-7xl group-hover:scale-110 transition duration-300 select-none">🧸</span>`
+              }
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] text-amz-teal font-bold mb-1">${product.categoryLabel || ''}${packagingText}</div>
+                <h3 onclick="openProductModal('${pid}')" class="font-bold text-sm sm:text-base text-gray-900 hover:text-amz-teal cursor-pointer line-clamp-2 leading-snug mb-1.5">
+                  ${product.name}
+                </h3>
+
+                <!-- Price Display (WEB Only) -->
+                <div class="mt-2">
+                  <div class="text-[11px] font-bold text-gray-500">سعر WEB</div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-2xl font-black text-gray-900">${activePrice}</span>
+                    <span class="text-xs font-bold text-gray-600">ج.م</span>
+                  </div>
+                </div>
+
+                <!-- Stock Status -->
+                <div class="mt-2.5 flex items-center gap-1.5 text-xs text-green-700 font-bold">
+                  <span class="w-2 h-2 rounded-full bg-green-600"></span>
+                  <span>متوفر في المخزون · تسليم فوري</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="mt-4 pt-3 border-t border-gray-100">
+                <button type="button" onclick="addToCart('${pid}')" class="w-full bg-amz-yellow hover:bg-amz-yellowHover text-gray-900 font-extrabold py-2.5 px-3 rounded-full text-xs sm:text-sm shadow-xs transition active:scale-95">
+                  أضف إلى السلة
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Quick View Modal
+    function openProductModal(id) {
+      const targetId = String(id).trim();
+      const p = products.find(prod => String(prod.id).trim() === targetId);
+      if (!p) return;
+      const pid = String(p.id).trim();
+      const imgSrc = getProductImageUrl(p);
+      const price = getWebPrice(p);
+
+      document.getElementById('product-modal-content').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="bg-gradient-to-br ${p.colorBg || 'from-gray-50 to-gray-100'} p-8 flex items-center justify-center relative min-h-[240px]">
+            <span class="absolute top-3 left-3 bg-white text-gray-800 font-mono text-xs font-bold px-2.5 py-1 rounded shadow-xs">${p.code || ''}</span>
+            ${imgSrc
+              ? `<img src="${imgSrc}" alt="${p.name}" class="max-h-64 object-contain">`
+              : `<span class="text-8xl">🧸</span>`
+            }
+          </div>
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2">
+                <span class="text-xs font-bold text-amz-teal">${p.categoryLabel || ''}${p.packaging ? ` · ${p.packaging}` : ''}</span>
+                <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg">✕</button>
+              </div>
+              <h3 class="text-xl font-black text-gray-900 mt-1">${p.name}</h3>
+              <p class="text-sm text-gray-600 mt-3 leading-relaxed">${p.desc || 'متوفر للتسليم الفوري من مخازن الشركة.'}</p>
+
+              <div class="mt-4 bg-gray-50 rounded-xl p-3.5 border border-gray-200 space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">سعر WEB:</span>
+                  <span class="font-extrabold text-gray-900">${price} ج.م</span>
+                </div>
+                ${p.packaging ? `
+                <div class="flex justify-between border-t border-gray-200 pt-2 text-gray-600">
+                  <span>التعبئة:</span>
+                  <span class="font-bold">${p.packaging}</span>
+                </div>` : ''}
+              </div>
+            </div>
+
+            <div class="mt-6 flex gap-2">
+              <button type="button" onclick="addToCart('${pid}'); closeProductModal();" class="flex-1 bg-amz-orange hover:bg-amz-orangeHover text-amz-dark font-extrabold py-3 rounded-xl text-sm shadow transition">
+                أضف للسلة الآن
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    // Cart Functions
+    function addToCart(productId) {
+      const targetId = String(productId).trim();
+      const product = products.find(p => String(p.id).trim() === targetId);
+      if (!product) {
+        showToast('تعذر العثور على المنتج', 'error');
+        return;
+      }
+
+      const stepQty = (pricingMode === 'wholesale' && Number(product.moq) > 0) ? Number(product.moq) : 1;
+      const existing = cart.find(cartItem => String(cartItem.id).trim() === targetId);
+
+      if (existing) {
+        existing.qty += stepQty;
+      } else {
+        cart.push({ id: targetId, qty: stepQty });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة ✓`, 'success');
+    }
+
+    function updateCartQty(productId, delta) {
+      const targetId = String(productId).trim();
+      const cartEntry = cart.find(i => String(i.id).trim() === targetId);
+      const product = products.find(p => String(p.id).trim() === targetId);
+      if (!cartEntry || !product) return;
+
+      const step = (pricingMode === 'wholesale' && Number(product.moq) > 0) ? Number(product.moq) : 1;
+      cartEntry.qty += delta * step;
+
+      if (cartEntry.qty <= 0) {
+        cart = cart.filter(i => String(i.id).trim() !== targetId);
+      }
+
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      const targetId = String(productId).trim();
+      cart = cart.filter(i => String(i.id).trim() !== targetId);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem('nha_cart', JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-price');
+
+      const totalItems = cart.reduce((sum, cartEntry) => sum + cartEntry.qty, 0);
+      badge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-5xl mb-3">🛒</div>
+            <p class="font-bold text-gray-700">سلة المشتريات فارغة حالياً</p>
+            <p class="text-xs text-gray-500 mt-1">تصفح الألعاب وأضف ما يناسبك لطلبه عبر الواتساب</p>
+          </div>
+        `;
+        totalEl.textContent = '0 ج.م';
+        return;
+      }
+
+      let grandTotal = 0;
+      container.innerHTML = cart.map(cartEntry => {
+        const targetId = String(cartEntry.id).trim();
+        const p = products.find(prod => String(prod.id).trim() === targetId);
+        if (!p) return '';
+        const unitPrice = getWebPrice(p);
+        const lineTotal = unitPrice * cartEntry.qty;
+        grandTotal += lineTotal;
+
+        return `
+          <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-2xl shrink-0">
+                ${getProductImageUrl(p) ? `<img src="${getProductImageUrl(p)}" class="w-full h-full object-contain rounded-lg">` : '🧸'}
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono text-gray-500">${p.code || ''}</div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 truncate">${p.name}</h4>
+                <div class="text-xs text-amz-teal font-extrabold mt-0.5">${unitPrice} ج.م × ${cartEntry.qty} = ${lineTotal} ج.م</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-gray-50">
+                <button type="button" onclick="updateCartQty('${targetId}', 1)" class="px-2 py-1 hover:bg-gray-200 font-bold text-xs">+</button>
+                <span class="px-2 py-1 text-xs font-extrabold">${cartEntry.qty}</span>
+                <button type="button" onclick="updateCartQty('${targetId}', -1)" class="px-2 py-1 hover:bg-gray-200 font-bold text-xs">-</button>
+              </div>
+              <button type="button" onclick="removeFromCart('${targetId}')" class="text-[11px] text-red-600 hover:underline">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `${grandTotal.toLocaleString()} ج.م`;
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // WhatsApp Checkout
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('السلة فارغة! أضف منتجات أولاً', 'error');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('يرجى إدخال الاسم ورقم الموبايل والعنوان لإتمام الطلب', 'error');
+        return;
+      }
+
+      const orderType = pricingMode === 'wholesale' ? 'طلب جملة (تجار / مكتبات)' : 'طلب قطاعي (أفراد)';
+      let total = 0;
+      let itemsText = '';
+
+      cart.forEach((cartEntry, index) => {
+        const p = products.find(prod => String(prod.id).trim() === String(cartEntry.id).trim());
+        if (!p) return;
+        const price = getWebPrice(p);
+        const sub = price * cartEntry.qty;
+        total += sub;
+        itemsText += `${index + 1}. [${p.code || ''}] ${p.name}\n   الكمية: ${cartEntry.qty} قطعة × ${price} ج.م = ${sub} ج.م\n`;
+      });
+
+      const message = `مرحباً شركة *N.H.A. For Import & Export* 👋\n` +
+        `أرغب في تأكيد الطلب التالي من الموقع:\n\n` +
+        `📌 *نوع الطلب:* ${orderType}\n` +
+        `👤 *الاسم:* ${name}\n` +
+        `📱 *الموبايل:* ${phone}\n` +
+        `📍 *العنوان:* ${address}\n\n` +
+        `🛒 *الأصناف المطلوبة:*\n${itemsText}\n` +
+        `💰 *الإجمالي التقديري:* ${total.toLocaleString()} ج.م`;
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // Custom Import From China Form
+    function formatImportMessage() {
+      const prod = document.getElementById('imp-product').value.trim();
+      const cat = document.getElementById('imp-category').value;
+      const qty = document.getElementById('imp-qty').value.trim();
+      const phone = document.getElementById('imp-phone').value.trim();
+      const name = document.getElementById('imp-name').value.trim();
+      const city = document.getElementById('imp-city').value.trim();
+      const notes = document.getElementById('imp-notes').value.trim();
+
+      return `مرحباً قسم الاستيراد بشركة *N.H.A. For Import & Export* 🚢🇨🇳\n` +
+        `لدي طلب استيراد منتج من الصين لحساب الغير:\n\n` +
+        `📦 *المنتج المطلوب:* ${prod}\n` +
+        `🏷️ *المجال:* ${cat}\n` +
+        `🔢 *الكمية التقديرية:* ${qty}\n` +
+        `👤 *الاسم / الشركة:* ${name}\n` +
+        `📱 *رقم التواصل:* ${phone}\n` +
+        (city ? `📍 *المحافظة:* ${city}\n` : '') +
+        (notes ? `📝 *مواصفات إضافية:* ${notes}\n` : '') +
+        `\nبرجاء التواصل لتوضيح التكلفة ومدة التوريد.`;
+    }
+
+    function submitImportRequest(e) {
+      e.preventDefault();
+      const msg = formatImportMessage();
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function copyImportRequest() {
+      const prod = document.getElementById('imp-product').value.trim();
+      if (!prod) {
+        showToast('اكتب اسم المنتج أولاً لنسخ الطلب', 'error');
+        return;
+      }
+      const msg = formatImportMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = msg;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('تم نسخ تفاصيل طلب الاستيراد ✓', 'success');
+    }
+
+    // Admin Modal Functions
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-cat').value;
+      const catLabels = {
+        rc: 'سيارات وريموت كنترول',
+        dolls: 'عرائس وبنات',
+        edu: 'ألعاب تعليمية وذكاء',
+        large: 'ألعاب كبيرة ومراجيح',
+        action: 'أكشن ومجسمات'
+      };
+
+      const newProd = {
+        id: String(Date.now()),
+        code: document.getElementById('new-code').value.trim(),
+        name: document.getElementById('new-name').value.trim(),
+        category: cat,
+        categoryLabel: catLabels[cat] || 'ألعاب أطفال',
+        retailPrice: Number(document.getElementById('new-retail').value),
+        wholesalePrice: Number(document.getElementById('new-wholesale').value),
+        moq: Number(document.getElementById('new-moq').value) || 12,
+        rating: 5.0,
+        reviews: 1,
+        icon: document.getElementById('new-img').value.trim() || '🎁',
+        colorBg: 'from-amber-50 to-orange-100',
+        badge: 'مضاف حديثاً',
+        desc: document.getElementById('new-desc').value.trim() || 'متوفر في مخازن شركة N.H.A. للتسليم الفوري جملة وقطاعي.'
+      };
+
+      products.unshift(newProd);
+      localStorage.setItem('nha_products', JSON.stringify(products));
+      renderProducts();
+      closeAdminModal();
+      e.target.reset();
+      showToast('تمت إضافة اللعبة لكتالوج المخزن بنجاح ✓', 'success');
+    }
+
+    function resetDemoProducts() {
+      localStorage.removeItem('nha_products');
+      products = [...defaultProducts];
+      renderProducts();
+      closeAdminModal();
+      showToast('تمت استعادة المنتجات الافتراضية', 'info');
+    }
+
+    // Utility Helpers
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-gray-900 border-r-4 border-green-500 text-white',
+        error: 'bg-gray-900 border-r-4 border-red-500 text-white',
+        info: 'bg-gray-900 border-r-4 border-amz-orange text-white'
+      };
+      toast.className = `${colors[type]} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+
+  <div id="wholesaleGateModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:12px;padding:24px;text-align:right;font-family:Cairo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+      <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">دخول أسعار الجملة للتجار</h3>
+      <p style="margin:0 0 16px;font-size:14px;color:#444;line-height:1.6;">
+        للاطلاع على أسعار الجملة، يرجى طلب الباس كود أولاً عبر واتساب ثم إدخاله هنا.
+      </p>
+      <a id="requestWholesaleCodeBtn"
+         href="https://wa.me/201223454431?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A8%D8%A7%D8%B3%20%D9%83%D9%88%D8%AF%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9%20%D9%85%D9%86%20N.H.A."
+         target="_blank" rel="noopener"
+         style="display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px;">
+        طلب الباس كود على واتساب (01223454431)
+      </a>
+      <input id="wholesalePassInput" type="password" placeholder="أدخل الباس كود هنا"
+             style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:14px;">
+      <div id="wholesalePassError" style="display:none;color:#dc2626;font-size:13px;margin-bottom:10px;">
+        الباس كود غير صحيح، تواصل معنا على واتساب للحصول على الكود الصحيح.
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" onclick="closeWholesaleModal()"
+                style="padding:9px 14px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;cursor:pointer;">إلغاء</button>
+        <button type="button" onclick="verifyWholesaleCode()"
+                style="padding:9px 18px;border:none;background:#f97316;color:#fff;font-weight:700;border-radius:8px;cursor:pointer;">تأكيد الدخول</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALLOWED_WHOLESALE_CODES = ["NHA2026", "VIP2026", "TOY100"];
+    let wholesaleUnlocked = false;
+    let pendingWholesaleAction = null;
+
+    function openWholesaleGate(onSuccessCallback) {
+      if (wholesaleUnlocked) {
+        if (typeof onSuccessCallback === "function") onSuccessCallback();
+        return;
+      }
+      pendingWholesaleAction = onSuccessCallback || null;
+      document.getElementById("wholesalePassInput").value = "";
+      document.getElementById("wholesalePassError").style.display = "none";
+      document.getElementById("wholesaleGateModal").style.display = "flex";
+      document.getElementById("wholesalePassInput").focus();
+    }
+
+    function closeWholesaleModal() {
+      document.getElementById("wholesaleGateModal").style.display = "none";
+      pendingWholesaleAction = null;
+    }
+
+    function verifyWholesaleCode() {
+      const entered = document.getElementById("wholesalePassInput").value.trim();
+      if (ALLOWED_WHOLESALE_CODES.includes(entered)) {
+        wholesaleUnlocked = true;
+        document.getElementById("wholesaleGateModal").style.display = "none";
+        if (typeof pendingWholesaleAction === "function") {
+          pendingWholesaleAction();
+        }
+        pendingWholesaleAction = null;
+      } else {
+        document.getElementById("wholesalePassError").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
