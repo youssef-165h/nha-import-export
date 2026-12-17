@@ -729,11 +729,28 @@
 
     // Initialize App
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('footer-whatsapp-input').value = whatsappNumber;
-      renderProducts();
-      updateCartUI();
-    });
+  document.getElementById('footer-whatsapp-input').value = whatsappNumber;
+  updateCartUI();
 
+  fetch('products.json')
+    .then(res => res.ok ? res.json() : Promise.reject(res.status))
+    .then(data => {
+      if (Array.isArray(data) && data.length > 0) {
+        products = data.map((item, idx) => ({
+          ...item,
+          id: item.id || item.num || (idx + 1),
+          price: getWebPrice(item),
+          retailPrice: getWebPrice(item),
+          wholesalePrice: getWebPrice(item)
+        }));
+        localStorage.setItem('nha_products', JSON.stringify(products));
+      }
+      renderProducts();
+    })
+    .catch(() => {
+      renderProducts();
+    });
+});
     // Save WhatsApp Number
     function saveWhatsAppNumber() {
       const val = document.getElementById('footer-whatsapp-input').value.trim().replace(/\D/g, '');
@@ -828,87 +845,90 @@
       renderProducts(filtered);
     }
 
-    function renderProducts(list = products) {
-      const grid = document.getElementById('products-grid');
-      const emptyState = document.getElementById('empty-state');
-      const countBadge = document.getElementById('products-count-badge');
+    function getProductImageUrl(item) {
+  const raw = (item && (item.image || item.icon)) || '';
+  if (!raw) return '';
+  if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+  return raw.replace(/^images\/products\//i, '').replace(/^\.\//, '').replace(/^\//, '');
+}
 
-      countBadge.textContent = `${list.length} منتج`;
+function getWebPrice(item) {
+  const val = item && item.price !== undefined && item.price !== null
+    ? item.price
+    : (item && item.retailPrice !== undefined ? item.retailPrice : item.wholesalePrice);
+  const num = Number(val);
+  return Number.isFinite(num) ? num : 0;
+}
 
-      if (list.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
+function renderProducts(list = products) {
+  const grid = document.getElementById('products-grid');
+  const emptyState = document.getElementById('empty-state');
+  const countBadge = document.getElementById('products-count-badge');
 
-      emptyState.classList.add('hidden');
-      grid.innerHTML = list.map(product => {
-        const activePrice = pricingMode === 'retail' ? product.retailPrice : product.wholesalePrice;
-        const isUrl = product.icon && product.icon.startsWith('http');
+  countBadge.textContent = `${list.length} منتج`;
 
-        return `
-          <div class="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-lg transition flex flex-col justify-between overflow-hidden group">
-            <!-- Image / Visual Area -->
-            <div onclick="openProductModal(${product.id})" class="relative h-48 bg-gradient-to-br ${product.colorBg || 'from-gray-50 to-gray-100'} flex items-center justify-center cursor-pointer overflow-hidden p-4">
-              ${product.badge ? `<span class="absolute top-2.5 right-2.5 bg-amz-dark text-amz-orange text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">${product.badge}</span>` : ''}
-              <span class="absolute top-2.5 left-2.5 bg-white/90 text-gray-700 font-mono text-[11px] font-bold px-2 py-0.5 rounded border border-gray-200">${product.code}</span>
-              
-              ${isUrl 
-                ? `<img src="${product.icon}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'text-6xl\\'>🎁</span>'" class="max-h-full object-contain group-hover:scale-105 transition duration-300">`
-                : `<span class="text-7xl group-hover:scale-110 transition duration-300 select-none">${product.icon}</span>`
-              }
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+
+  emptyState.classList.add('hidden');
+  grid.innerHTML = list.map(product => {
+    const activePrice = getWebPrice(product);
+    const imgSrc = getProductImageUrl(product);
+    const packagingText = product.packaging ? ` · ${product.packaging}` : '';
+
+    return `
+      <div class="bg-white rounded-xl border border-gray-200 shadow-xs hover:shadow-lg transition flex flex-col justify-between overflow-hidden group">
+        <!-- Image / Visual Area -->
+        <div onclick="openProductModal(${product.id})" class="relative h-48 bg-gradient-to-br ${product.colorBg || 'from-gray-50 to-gray-100'} flex items-center justify-center cursor-pointer p-2">
+          ${product.badge ? `<span class="absolute top-2.5 right-2.5 bg-amz-dark text-amz-orange text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">${product.badge}</span>` : ''}
+          <span class="absolute top-2.5 left-2.5 bg-white/90 text-gray-700 font-mono text-[11px] font-bold px-2 py-0.5 rounded border border-gray-200">${product.code || ''}</span>
+          ${imgSrc
+            ? `<img src="${imgSrc}" alt="${product.name}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"><span style="display:none" class="text-6xl">🧸</span>`
+            : `<span class="text-7xl group-hover:scale-110 transition duration-300 select-none">🧸</span>`
+          }
+        </div>
+
+        <!-- Card Details -->
+        <div class="p-4 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] text-amz-teal font-bold mb-1">${product.categoryLabel || ''}${packagingText}</div>
+            <h3 onclick="openProductModal(${product.id})" class="font-bold text-sm sm:text-base text-gray-900 hover:text-amz-teal cursor-pointer line-clamp-2 leading-snug mb-1.5">
+              ${product.name}
+            </h3>
+
+            <!-- Price Display (WEB Only) -->
+            <div class="mt-2">
+              <div class="text-[11px] font-bold text-gray-500">سعر WEB</div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-2xl font-black text-gray-900">${activePrice}</span>
+                <span class="text-xs font-bold text-gray-600">ج.م</span>
+              </div>
             </div>
 
-            <!-- Card Details -->
-            <div class="p-4 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] text-amz-teal font-bold mb-1">${product.categoryLabel}</div>
-                <h3 onclick="openProductModal(${product.id})" class="font-bold text-sm sm:text-base text-gray-900 hover:text-amz-teal cursor-pointer line-clamp-2 leading-snug mb-1.5">
-                  ${product.name}
-                </h3>
-
-                <!-- Stars -->
-                <div class="flex items-center gap-1 text-xs mb-2">
-                  <span class="text-amz-orange tracking-tighter">★★★★★</span>
-                  <span class="text-gray-500">(${product.reviews})</span>
-                </div>
-
-                <!-- Price Display -->
-                <div class="mt-2">
-                  <div class="flex items-baseline gap-1.5">
-                    <span class="text-2xl font-black text-gray-900">${activePrice}</span>
-                    <span class="text-xs font-bold text-gray-600">ج.م ${pricingMode === 'wholesale' ? '/ للقطعة' : ''}</span>
-                  </div>
-                  
-                  ${pricingMode === 'wholesale' 
-                    ? `<div class="mt-1 inline-block bg-green-50 text-green-800 border border-green-200 text-[11px] font-bold px-2 py-0.5 rounded">
-                         تعبئة الكرتونة: ${product.moq} قطعة (الإجمالي: ${activePrice * product.moq} ج.م)
-                       </div>`
-                    : `<div class="text-[11px] text-gray-500 mt-0.5">متاح سعر خاص للجملة والكراتين</div>`
-                  }
-                </div>
-
-                <!-- Stock Status -->
-                <div class="mt-2.5 flex items-center gap-1.5 text-xs text-green-700 font-bold">
-                  <span class="w-2 h-2 rounded-full bg-green-600"></span>
-                  <span>متوفر في المخازن - تسليم فوري</span>
-                </div>
-              </div>
-
-              <!-- Actions -->
-              <div class="mt-4 pt-3 border-t border-gray-100 flex gap-2">
-                <button onclick="addToCart(${product.id})" class="flex-1 bg-amz-yellow hover:bg-amz-yellowHover text-gray-900 font-extrabold py-2 px-3 rounded-full text-xs sm:text-sm shadow-xs transition active:scale-95">
-                  ${pricingMode === 'wholesale' ? `+ أضف كرتونة (${product.moq})` : '+ أضف إلى السلة'}
-                </button>
-                <button onclick="openProductModal(${product.id})" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-full text-xs font-bold transition" title="تفاصيل">
-                  تفاصيل
-                </button>
-              </div>
+            <!-- Stock Status -->
+            <div class="mt-2.5 flex items-center gap-1.5 text-xs text-green-700 font-bold">
+              <span class="w-2 h-2 rounded-full bg-green-600"></span>
+              <span>متوفر في المخزون · تسليم فوري</span>
             </div>
           </div>
-        `;
-      }).join('');
-    }
+
+          <!-- Actions -->
+          <div class="mt-4 pt-3 border-t border-gray-100 flex gap-2">
+            <button onclick="addToCart(${product.id})" class="flex-1 bg-amz-yellow hover:bg-amz-yellowHover text-gray-900 font-extrabold py-2 px-3 rounded-full text-xs sm:text-sm shadow-xs transition active:scale-95">
+              أضف إلى السلة
+            </button>
+            <button onclick="openProductModal(${product.id})" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-full text-xs font-bold transition" title="تفاصيل">
+              تفاصيل
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
 
     // Quick View Modal
     function openProductModal(id) {
