@@ -48,6 +48,24 @@ dialog .big{display:block;aspect-ratio:1;background:#fff}
 .row span{flex:1}.row button{min-width:46px;padding:0}
 footer{text-align:center;padding:16px}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
+/* براويز ملونة بالتبادل */
+.card,#cats button:not([data-cat=all]) .round{--c:#1590F0}
+.card:nth-child(4n+2),#cats button:nth-child(3) .round{--c:#FFC928}
+.card:nth-child(4n+3),#cats button:nth-child(4) .round{--c:#E94B8A}
+.card:nth-child(4n),#cats button:nth-child(5) .round{--c:#22A55A}
+.card{border:4px solid var(--c)}
+#cats button:not([data-cat=all]) .round{border-color:var(--c)}
+#cats [aria-pressed=true] .round{outline:4px solid var(--ink);outline-offset:3px}
+.box{aspect-ratio:5/3;background:#0D549A}
+#slide{width:100%;height:100%;display:block;cursor:pointer}
+#slide.move{animation:pop 2.8s ease-out}
+@keyframes pop{from{transform:scale(1.14) rotate(1.5deg);opacity:.3}20%{opacity:1}to{transform:none}}
+.door{pointer-events:none}
+#tog,#prev,#next{position:absolute;bottom:10px;min-height:42px;direction:rtl}
+#tog{left:50%;transform:translateX(-50%);white-space:nowrap}
+#prev,#next{display:none;top:40%;bottom:auto;width:42px;padding:0;font-size:28px}
+#prev{right:8px}#next{left:8px}.box.open #prev,.box.open #next{display:block}
+@media(prefers-reduced-motion:reduce){#slide.move{animation:none}}
 </style>
 </head>
 <body>
@@ -59,7 +77,7 @@ footer{text-align:center;padding:16px}
 <main>
 <section class="wrap hero">
 <div><h1>لعب تفرّح ولادك، جاهزة من مخازننا</h1><p>بنستورد من الصين، وبنبيع جملة وقطاعي ومعانا مناديب.</p><a class="btn" href="#list">شوف اللعب</a> <a class="btn" href="#china" style="background:#fff">استورد من الصين</a></div>
-<button class="box" id="box" aria-label="افتح أو اقفل الكونتينر"><img id="heroImg" alt=""><span class="door l"></span><span class="door r"></span><b id="boxTxt">افتح الكونتينر</b></button>
+<div class="box" id="box"><canvas id="slide" width="1000" height="600" role="img" aria-label="لعبة من الكونتينر"></canvas><span class="door l"></span><span class="door r"></span><button id="prev" aria-label="اللعبة اللي قبلها">›</button><button id="next" aria-label="اللعبة اللي بعدها">‹</button><button id="tog">افتح الكونتينر</button></div>
 </section>
 <nav class="wrap" id="cats" aria-label="الأقسام"></nav>
 <section class="wrap" id="list"><h2 id="title">كل اللعب</h2><div id="grid">جاري تحميل اللعب…</div><button id="more" hidden>شوف كمان</button></section>
@@ -97,10 +115,11 @@ function showCart(){
  const l=items(),total=l.reduce((s,p)=>s+p.price*cart[p.id],0);
  show('<h2>السلة</h2>'+(l.map(p=>`<div class="row"><span>${esc(p.name)}<br>${p.price*cart[p.id]} ج.م</span><button data-plus="${esc(p.id)}" aria-label="زوّد">+</button>${cart[p.id]}<button data-minus="${esc(p.id)}" aria-label="قلّل">−</button></div>`).join('')+(l.length?`<h3>الإجمالي: ${total} ج.م</h3><button data-order>اطلب على واتساب</button>`:'السلة فاضية.')));
 }
+function view(id){const p=all.find(x=>x.id==id);show(`<div class="big"><img style="${cut(p)}" src="${esc(src(p))}" alt=""></div><h2>${esc(p.name)}</h2><p>الكود: ${esc(p.code)}<br>التعبئة: ${esc(p.packaging)}</p><div class="price">${+p.price} ج.م</div><button data-add="${esc(p.id)}">أضف للسلة</button>`)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.cat){cat=d.cat;limit=24;$('q').value='';document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();$('list').scrollIntoView({behavior:'smooth'})}
- if(d.view){const p=all.find(x=>x.id==d.view);show(`<div class="big"><img style="${cut(p)}" src="${esc(src(p))}" alt=""></div><h2>${esc(p.name)}</h2><p>الكود: ${esc(p.code)}<br>التعبئة: ${esc(p.packaging)}</p><div class="price">${+p.price} ج.م</div><button data-add="${esc(p.id)}">أضف للسلة</button>`)}
+ if(d.view)view(d.view);
  if(d.add){cart[d.add]=(cart[d.add]||0)+1;count();b.textContent='اتضافت ✓';setTimeout(()=>b.textContent='أضف للسلة',1200)}
  if(d.plus){cart[d.plus]++;count();showCart()}
  if(d.minus){if(!--cart[d.minus])delete cart[d.minus];count();showCart()}
@@ -108,13 +127,30 @@ document.addEventListener('click',e=>{
  if('order'in d){const l=items();send('طلب جديد من الموقع:\n'+l.map(p=>`- ${p.name} (${p.code}) × ${cart[p.id]} = ${p.price*cart[p.id]} ج.م`).join('\n')+'\nالإجمالي: '+l.reduce((s,p)=>s+p.price*cart[p.id],0)+' ج.م')}
 });
 $('cartBtn').onclick=showCart;
-$('box').onclick=()=>{$('boxTxt').textContent=$('box').classList.toggle('open')?'اقفل الكونتينر':'افتح الكونتينر'};
+let shows=[],at=0,timer;
+function draw(p){
+ const im=new Image();
+ im.onload=()=>{
+  if(shows[at]!==p)return;
+  const c=$('slide'),x=c.getContext('2d'),w=im.width,h=im.height*(KEEP[p.num-1]||100)/100;
+  const put=f=>{const r=f(c.width/w,c.height/h);x.drawImage(im,0,0,w,h,(c.width-w*r)/2,(c.height-h*r)/2,w*r,h*r)};
+  x.filter='blur(28px) brightness(.85)';put(Math.max);x.filter='none';put(Math.min);
+  c.classList.remove('move');void c.offsetWidth;c.classList.add('move');
+ };
+ im.src=src(p);
+}
+function go(n){at=(n+shows.length)%shows.length;draw(shows[at])}
+function play(){clearInterval(timer);if($('box').classList.contains('open')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{if(!$('dlg').open)go(at+1)},2800)}
+$('tog').onclick=()=>{if(!shows.length)return;const o=$('box').classList.toggle('open');$('tog').textContent=o?'اقفل الكونتينر':'افتح الكونتينر';if(o)go(at);play()};
+$('next').onclick=()=>{go(at+1);play()};
+$('prev').onclick=()=>{go(at-1);play()};
+$('slide').onclick=()=>{if($('box').classList.contains('open'))view(shows[at].id)};
 $('q').oninput=()=>{limit=24;render()};
 $('more').onclick=()=>{limit+=24;render()};
 $('china').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);send(`طلب استيراد من الصين:\nالمنتج: ${f.get('product')}\nالكمية: ${f.get('qty')}\nالاسم: ${f.get('who')}`)};
 fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
  all=data.map(p=>({...p,name:p.name.replace(/\s*-?\s*ك\s*\d+\s*"?/g,'').trim()}));
- const hero=all.find(p=>p.num==65)||all[0];$('heroImg').src=src(hero);$('heroImg').style.cssText=cut(hero);
+ const hero=all.find(p=>p.num==65)||all[0];shows=[hero,...all.filter(p=>p!==hero).sort(()=>Math.random()-.5).slice(0,29)];draw(hero);
  $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>{const p=all.find(x=>x.category===k);return `<button data-cat="${k}" aria-pressed="${k==='all'}">${p?`<span class="round"><img src="${esc(src(p))}" alt=""></span>`:'<i>الكل</i>'}${v}</button>`}).join('');
  count();render();
 }).catch(()=>{$('grid').textContent='اللعب ماحملتش. جرّب تحدّث الصفحة.'});
