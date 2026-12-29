@@ -6,8 +6,8 @@
 <title>N.H.A For Import &amp; Export | لعب أطفال</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+html{color-scheme:light}
 :root{--bg:#fff;--ink:#10233F;--line:#DCE8F7;--blue:#0A3D91;--sky:#1066B8;--sun:#FFC928;--head:#0A3D91}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1A2E;--ink:#EAF1FB;--line:#26395A;--head:#8DBBFF}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,sans-serif}
 .wrap{max-width:1160px;margin:0 auto 40px;padding:0 16px}
@@ -18,25 +18,26 @@ button,.btn{border:0;padding:0 22px;font-weight:700;cursor:pointer;background:va
 input{border:2px solid #1590F0;padding:0 18px;background:var(--bg);color:var(--ink);width:100%}
 header{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
 header .wrap{margin-bottom:0;padding-block:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-header img{width:150px;background:#fff;border-radius:10px}
+header img{width:220px;height:110px;object-fit:cover}
 header input{flex:1 1 200px;width:auto}
 .hero{background:#0A3D91;color:#fff;border-radius:32px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:20px}
 .hero>div{flex:1 1 300px}.hero h1{font-size:clamp(32px,5vw,54px)}
 .box{flex:1 1 300px;position:relative;aspect-ratio:4/3;padding:0;border:10px solid var(--sun);border-radius:16px;background:#fff;overflow:hidden;direction:ltr}
-.box img{width:100%;height:100%;object-fit:contain}
+.box img,.pic img,.big img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%}
 .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#1066B8 0 22px,#0D549A 22px 30px);transition:transform .9s}
 .l{left:0;border-right:3px solid var(--sun)}.r{right:0}
 .open .l{transform:translateX(-101%)}.open .r{transform:translateX(101%)}
 .box b{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--sun);border-radius:99px;padding:6px 20px;direction:rtl}
 #cats{display:flex;flex-wrap:wrap;justify-content:space-around;gap:16px}
 #cats button{background:none;color:var(--ink);flex-direction:column;padding:6px;border-radius:20px}
-#cats img,#cats i{width:112px;height:112px;border-radius:50%;border:5px solid #1590F0;object-fit:cover;background:#fff}
+.round{overflow:hidden;background:#fff}.round img{width:100%;height:130%;object-fit:cover;object-position:top}
+#cats .round,#cats i{width:112px;height:112px;border-radius:50%;border:5px solid #1590F0;display:block}
 #cats i{display:flex;align-items:center;justify-content:center;font:800 30px 'Baloo Bhaijaan 2';color:#0A3D91}
-#cats [aria-pressed=true] img,#cats [aria-pressed=true] i{border-color:var(--sun)}
+#cats [aria-pressed=true] .round,#cats [aria-pressed=true] i{border-color:var(--sun)}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:16px 0}
 .card{border:2px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.pic{background:#fff;padding:0;border-radius:14px;aspect-ratio:1;overflow:hidden}
-.pic img,dialog img{width:100%;height:100%;object-fit:contain}
+.pic{position:relative;background:#fff;padding:0;border-radius:14px;aspect-ratio:1;overflow:hidden}
+.big{position:relative}
 .card h3{font-size:18px;flex:1}.price{font-size:27px}
 .china{background:var(--sky);color:#fff;border-radius:32px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .china h2{color:#fff;grid-column:1/-1}.china input{background:#fff;color:#10233F}
@@ -57,7 +58,7 @@ footer{text-align:center;padding:16px}
 </div></header>
 <main>
 <section class="wrap hero">
-<div><h1>لعب تفرّح ولادك، جاهزة من مخازننا</h1><p>بنستورد من الصين، وبنبيع جملة وقطاعي ومعانا مناديب.</p><a class="btn" href="#list">شوف اللعب</a></div>
+<div><h1>لعب تفرّح ولادك، جاهزة من مخازننا</h1><p>بنستورد من الصين، وبنبيع جملة وقطاعي ومعانا مناديب.</p><a class="btn" href="#list">شوف اللعب</a> <a class="btn" href="#china" style="background:#fff">استورد من الصين</a></div>
 <button class="box" id="box" aria-label="افتح أو اقفل الكونتينر"><img id="heroImg" alt=""><span class="door l"></span><span class="door r"></span><b id="boxTxt">افتح الكونتينر</b></button>
 </section>
 <nav class="wrap" id="cats" aria-label="الأقسام"></nav>
@@ -76,6 +77,9 @@ footer{text-align:center;padding:16px}
 const WA='201223454431',CATS={all:'كل اللعب',rc:'سيارات وزحافات',dolls:'عرائس وبنات',edu:'تعليمية وموسيقى',large:'ألعاب كبيرة',action:'كور وأكشن'};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const src=p=>/^https?:/.test(p.image)?p.image:encodeURI(String(p.image||'').split('/').pop());
+// بنخفي شريط الكتابة اللي تحت الصورة: نسبة الجزء الظاهر من كل صورة حسب رقم المنتج
+const KEEP='83,83,83,83,83,83,81,100,100,100,100,100,86,86,86,77,73,82,100,80,78,75,75,83,100,100,76,76,75,80,79,82,84,74,82,100,79,81,78,86,86,86,100,84,86,78,84,84,84,84,86,83,86,76,77,75,74,76,100,82,87,82,83,100,78,83,100,100,100,75,100,100,83,100,100,100,82,83,80,82,100,100,84,84,81,84,81,100,80,86,81,79,85,85,85,86,85,86,78,82,100,100,100,100,100,78,80,84,83,86,83,83,84,86,82,84,100,82,100,100,100,80,83,80,100,100,100,100,81,81,86,86,84,100,84,83,85,81,85,86,82,82,80,77,80,80,77,79,80,78,83,80,100,100,84,84,86,87,83,81,84,100,83,77,82,83,80,80,100,81,86,88,85,81,83,100,84,89'.split(',');
+const cut=p=>`clip-path:inset(0 0 ${100-(KEEP[p.num-1]||100)}% 0)`;
 let all=[],cat='all',limit=24,cart={};
 try{cart=JSON.parse(localStorage.getItem('nha_cart2'))||{}}catch(e){}
 const send=t=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
@@ -85,7 +89,7 @@ function render(){
  const q=$('q').value.trim().toLowerCase();
  const list=all.filter(p=>(q||cat==='all'||p.category===cat)&&(p.name+' '+p.code).toLowerCase().includes(q));
  $('title').textContent=(q?'نتيجة البحث':CATS[cat])+' ('+list.length+')';
- $('grid').innerHTML=list.slice(0,limit).map(p=>`<article class="card"><button class="pic" data-view="${esc(p.id)}"><img loading="lazy" src="${esc(src(p))}" alt="${esc(p.name)}"></button><h3>${esc(p.name)}</h3><div class="price">${+p.price} ج.م</div><button data-add="${esc(p.id)}">أضف للسلة</button></article>`).join('')||'مفيش لعبة بالاسم ده. اطلبها تحت ونستوردهالك.';
+ $('grid').innerHTML=list.slice(0,limit).map(p=>`<article class="card"><button class="pic" data-view="${esc(p.id)}"><img loading="lazy" style="${cut(p)}" src="${esc(src(p))}" alt="${esc(p.name)}"></button><h3>${esc(p.name)}</h3><div class="price">${+p.price} ج.م</div><button data-add="${esc(p.id)}">أضف للسلة</button></article>`).join('')||'مفيش لعبة بالاسم ده. اطلبها تحت ونستوردهالك.';
  $('more').hidden=list.length<=limit;
 }
 function show(html){$('dlg').innerHTML=html+'<p><button data-close>اقفل</button></p>';if(!$('dlg').open)$('dlg').showModal()}
@@ -96,7 +100,7 @@ function showCart(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.cat){cat=d.cat;limit=24;$('q').value='';document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();$('list').scrollIntoView({behavior:'smooth'})}
- if(d.view){const p=all.find(x=>x.id==d.view);show(`<div class="big"><img src="${esc(src(p))}" alt=""></div><h2>${esc(p.name)}</h2><p>الكود: ${esc(p.code)}<br>التعبئة: ${esc(p.packaging)}</p><div class="price">${+p.price} ج.م</div><button data-add="${esc(p.id)}">أضف للسلة</button>`)}
+ if(d.view){const p=all.find(x=>x.id==d.view);show(`<div class="big"><img style="${cut(p)}" src="${esc(src(p))}" alt=""></div><h2>${esc(p.name)}</h2><p>الكود: ${esc(p.code)}<br>التعبئة: ${esc(p.packaging)}</p><div class="price">${+p.price} ج.م</div><button data-add="${esc(p.id)}">أضف للسلة</button>`)}
  if(d.add){cart[d.add]=(cart[d.add]||0)+1;count();b.textContent='اتضافت ✓';setTimeout(()=>b.textContent='أضف للسلة',1200)}
  if(d.plus){cart[d.plus]++;count();showCart()}
  if(d.minus){if(!--cart[d.minus])delete cart[d.minus];count();showCart()}
@@ -109,9 +113,9 @@ $('q').oninput=()=>{limit=24;render()};
 $('more').onclick=()=>{limit+=24;render()};
 $('china').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);send(`طلب استيراد من الصين:\nالمنتج: ${f.get('product')}\nالكمية: ${f.get('qty')}\nالاسم: ${f.get('who')}`)};
 fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
- all=data;
- const hero=all.find(p=>p.num==65)||all[0];$('heroImg').src=src(hero);
- $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>{const p=all.find(x=>x.category===k);return `<button data-cat="${k}" aria-pressed="${k==='all'}">${p?`<img src="${esc(src(p))}" alt="">`:'<i>الكل</i>'}${v}</button>`}).join('');
+ all=data.map(p=>({...p,name:p.name.replace(/\s*-?\s*ك\s*\d+\s*"?/g,'').trim()}));
+ const hero=all.find(p=>p.num==65)||all[0];$('heroImg').src=src(hero);$('heroImg').style.cssText=cut(hero);
+ $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>{const p=all.find(x=>x.category===k);return `<button data-cat="${k}" aria-pressed="${k==='all'}">${p?`<span class="round"><img src="${esc(src(p))}" alt=""></span>`:'<i>الكل</i>'}${v}</button>`}).join('');
  count();render();
 }).catch(()=>{$('grid').textContent='اللعب ماحملتش. جرّب تحدّث الصفحة.'});
 </script>
