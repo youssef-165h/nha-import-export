@@ -66,6 +66,13 @@ footer{text-align:center;padding:16px}
 #prev,#next{display:none;top:40%;bottom:auto;width:42px;padding:0;font-size:28px}
 #prev{right:8px}#next{left:8px}.box.open #prev,.box.open #next{display:block}
 @media(prefers-reduced-motion:reduce){#slide.move{animation:none}}
+/* لعب طايرة على الجنبين */
+.side{position:fixed;top:0;bottom:0;width:calc((100vw - 1180px)/2);overflow:hidden;pointer-events:none;z-index:1;display:none}
+.side.a{left:0}.side.b{right:0}
+.side i{position:absolute;top:100%;font-style:normal;animation:up 18s linear infinite}
+@keyframes up{to{transform:translateY(calc(-100vh - 120px)) rotate(25deg)}}
+@media(min-width:1340px){.side{display:block}}
+@media(prefers-reduced-motion:reduce){.side{display:none}}
 </style>
 </head>
 <body>
@@ -154,6 +161,16 @@ fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
  $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>{const p=all.find(x=>x.category===k);return `<button data-cat="${k}" aria-pressed="${k==='all'}">${p?`<span class="round"><img src="${esc(src(p))}" alt=""></span>`:'<i>الكل</i>'}${v}</button>`}).join('');
  count();render();
 }).catch(()=>{$('grid').textContent='اللعب ماحملتش. جرّب تحدّث الصفحة.'});
+</script>
+<div class="side a" aria-hidden="true"></div><div class="side b" aria-hidden="true"></div>
+<script>
+document.querySelectorAll('.side').forEach((side,s)=>{
+ ['🎈','🧸','⚽','🚗','🎁','🎈','🚢','🪁'].forEach((t,n)=>{
+  const i=document.createElement('i');i.textContent=t;
+  i.style.cssText=`left:${8+(n*37+s*20)%65}%;font-size:${30+(n*13)%28}px;animation-delay:-${n*2.3+s}s`;
+  side.appendChild(i);
+ });
+});
 </script>
 </body>
 </html>
