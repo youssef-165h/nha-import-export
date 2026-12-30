@@ -47,7 +47,6 @@ dialog .big{display:block;aspect-ratio:1;background:#fff}
 .row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .row span{flex:1}.row button{min-width:46px;padding:0}
 footer{text-align:center;padding:16px}
-@media(prefers-reduced-motion:reduce){.door{transition:none}}
 /* براويز ملونة بالتبادل */
 .card,#cats button:not([data-cat=all]) .round{--c:#1590F0}
 .card:nth-child(4n+2),#cats button:nth-child(3) .round{--c:#FFC928}
@@ -65,14 +64,14 @@ footer{text-align:center;padding:16px}
 #tog{left:50%;transform:translateX(-50%);white-space:nowrap}
 #prev,#next{display:none;top:40%;bottom:auto;width:42px;padding:0;font-size:28px}
 #prev{right:8px}#next{left:8px}.box.open #prev,.box.open #next{display:block}
-@media(prefers-reduced-motion:reduce){#slide.move{animation:none}}
 /* لعب طايرة على الجنبين */
 .side{position:fixed;top:0;bottom:0;width:calc((100vw - 1180px)/2);overflow:hidden;pointer-events:none;z-index:1;display:none}
 .side.a{left:0}.side.b{right:0}
 .side i{position:absolute;top:100%;font-style:normal;animation:up 18s linear infinite}
 @keyframes up{to{transform:translateY(calc(-100vh - 120px)) rotate(25deg)}}
 @media(min-width:1340px){.side{display:block}}
-@media(prefers-reduced-motion:reduce){.side{display:none}}
+.still .side i{animation-play-state:paused}.still #slide.move{animation:none}
+#stop{display:block;margin:8px auto;min-height:36px;font-size:15px}
 </style>
 </head>
 <body>
@@ -96,7 +95,7 @@ footer{text-align:center;padding:16px}
 <button>ابعت الطلب على واتساب</button>
 </form>
 </main>
-<footer>N.H.A. For Import &amp; Export<br>واتساب <span dir="ltr">01223454431</span></footer>
+<footer><button id="stop">وقّف الحركة</button>N.H.A. For Import &amp; Export<br>واتساب <span dir="ltr">01223454431</span></footer>
 <dialog id="dlg"></dialog>
 <script>
 const WA='201223454431',CATS={all:'كل اللعب',rc:'سيارات وزحافات',dolls:'عرائس وبنات',edu:'تعليمية وموسيقى',large:'ألعاب كبيرة',action:'كور وأكشن'};
@@ -133,6 +132,7 @@ document.addEventListener('click',e=>{
  if('close'in d)$('dlg').close();
  if('order'in d){const l=items();send('طلب جديد من الموقع:\n'+l.map(p=>`- ${p.name} (${p.code}) × ${cart[p.id]} = ${p.price*cart[p.id]} ج.م`).join('\n')+'\nالإجمالي: '+l.reduce((s,p)=>s+p.price*cart[p.id],0)+' ج.م')}
 });
+$('stop').onclick=()=>{$('stop').textContent=document.body.classList.toggle('still')?'شغّل الحركة':'وقّف الحركة';play()};
 $('cartBtn').onclick=showCart;
 let shows=[],at=0,timer;
 function draw(p){
@@ -147,7 +147,7 @@ function draw(p){
  im.src=src(p);
 }
 function go(n){at=(n+shows.length)%shows.length;draw(shows[at])}
-function play(){clearInterval(timer);if($('box').classList.contains('open')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{if(!$('dlg').open)go(at+1)},2800)}
+function play(){clearInterval(timer);if($('box').classList.contains('open')&&!document.body.classList.contains('still'))timer=setInterval(()=>{if(!$('dlg').open)go(at+1)},2800)}
 $('tog').onclick=()=>{if(!shows.length)return;const o=$('box').classList.toggle('open');$('tog').textContent=o?'اقفل الكونتينر':'افتح الكونتينر';if(o)go(at);play()};
 $('next').onclick=()=>{go(at+1);play()};
 $('prev').onclick=()=>{go(at-1);play()};
